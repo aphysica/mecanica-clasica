@@ -1,0 +1,19 @@
+# Archivos de entrada y salida
+*.html
+*.htm
+*.tex
+
+# Entornos virtuales de Python
+venv/
+.venv/
+env/
+
+# Archivos internos y caché de Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Archivos ocultos (Windows / Mac / Linux)
+.DS_Store
+Thumbs.db
+

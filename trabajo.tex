@@ -1,0 +1,890 @@
+\documentclass[10pt,fleqn]{article}
+%\documentclass[a4paper,10pt]{article}
+
+%\documentclass[letterpaper,10pt]{article}
+
+%\usepackage[dvips]{geometry}
+%\geometry{papersize={162.0mm,240.0mm}}
+%\geometry{totalwidth=141.0mm,totalheight=204.0mm}
+\usepackage[papersize={162.0mm,240.0mm},totalwidth=141.0mm,totalheight=204.0mm]{geometry}
+
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+%\usepackage[latin1]{inputenc}
+%\usepackage[T1]{fontenc}
+%\usepackage{ae,aecompl}
+%\usepackage{mathptmx}
+%\usepackage{pslatex}
+%\usepackage{lmodern}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amssymb}
+%\usepackage{graphicx}
+%\usepackage{booktabs}
+%\usepackage{siunitx}
+%\usepackage{physics}
+%\usepackage{float}
+%\usepackage{bm}
+
+\frenchspacing
+
+% Date 1
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,bookmarksopen=true}
+\hypersetup{bookmarksnumbered=true,pdfstartview=FitH,pdfpagemode=UseOutlines}
+%\hypersetup{bookmarksnumbered=true,pdfstartview=FitH,pdfpagemode=UseNone}
+\hypersetup{pdftitle={Mecánica Clásica}}
+\hypersetup{pdfauthor={Alejandro A. Torassa}}
+\hypersetup{pdfsubject={Un análisis lógico, epistemológico y ontológico de la mecánica clásica.}}
+\hypersetup{pdfkeywords={física, mecánica clásica, mecánica relacional}}
+
+% Date 2
+\newcommand{\myTitleA}{Mecánica Clásica}
+\newcommand{\myTitleB}{MECÁNICA CLÁSICA}
+\newcommand{\myName}{Alejandro A. Torassa}
+\newcommand{\myLicense}{Licencia Creative Commons Atribución 4.0}
+\newcommand{\myOrcid}{https://orcid.org/0000-0002-1389-247X}
+\newcommand{\myYear}{2026}
+\newcommand{\myLocal}{Buenos Aires}
+\newcommand{\myCountry}{Argentina}
+\newcommand{\myAbstract}{Resumen: Este artículo presenta un análisis lógico, epistemológico y ontológico de la mecánica clásica. La primera parte examina las tres leyes de Newton y las fuerzas de la naturaleza (como la fuerza gravitatoria, la fuerza electrostática, etc.).}
+\newcommand{\myKeywords}{Palabras clave: Mecánica clásica \textperiodcentered{} Filosofía de la física \textperiodcentered{} Leyes del movimiento de Newton \textperiodcentered{} Epistemología \textperiodcentered{} Ontología \textperiodcentered{} Fuerzas de la naturaleza.}
+
+% Macros de espaciado vertical manual para párrafos
+\newcommand{\vspz}{}
+\newcommand{\vsps}{\medskip}
+\newcommand{\vspt}{}
+\newcommand{\vspl}{}
+\newcommand{\vspa}{\smallskip}
+\newcommand{\vspb}{\medskip}
+\newcommand{\vspc}{\bigskip}
+
+\setlength{\arraycolsep}{1.74pt}
+
+\newcommand{\vet}{\smallskip}
+\newcommand{\vek}{\bigskip \medskip}
+
+%\ccl Attribution 4.0 International License
+%\cct Attribution 4.0 International License
+%\newcommand{\ccl}{${\large{\textcircled{\raisebox{+0.8pt}{{\scriptsize{{\textsf{cc}}}}}}}}$\;}
+%\newcommand{\cct}{${\normalsize{\textcircled{\raisebox{+1.00pt}{{\tiny{{\texttt{cc}}}}}}}}$\;}
+
+\newcommand{\med}{\raise.5ex\hbox{$\scriptstyle 1$}\kern-.15em/\kern-.09em\lower.25ex\hbox{$\scriptstyle 2$}}
+\newcommand{\met}{\raise.5ex\hbox{$\scriptstyle 1$}\kern-.15em/\kern-.09em\lower.25ex\hbox{$\scriptstyle 2$}}
+
+\begin{document}
+
+\enlargethispage{+0.00em}
+
+\addcontentsline{toc}{section}{\myTitleA}
+
+\begin{center}
+
+{\LARGE \myTitleB}
+
+\vek
+
+{\large \myName}
+
+\vek
+
+\small
+
+\myLicense
+
+\vet
+
+\href{\myOrcid}{\scriptsize{ORCID}} \S \ (\myYear) \myLocal
+
+\vet
+
+\myCountry
+
+\bigskip \bigskip
+
+\parbox{127.00mm}{\myAbstract\vspace{+0.45em}\\{\footnotesize \myKeywords}}
+
+\bigskip
+
+\parbox{127.00mm}{
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip
+
+\vsps \par \noindent \textit{02/12/2026 \textperiodcentered{} (~v1.0.5~) \textperiodcentered{} Lo nuevo : Parte I, Anexos y Apéndices.}
+
+\vsps \par \noindent \textit{Artículo en constante revisión y evolución, sin fecha de cierre todavía.}
+
+\vsps \par \noindent \textit{Comentarios y Sugerencias: \href{https://aphysica.github.io/torassa/abs/200}{Contacto} (~¡Gracias!~) \textperiodcentered{} Doi: \href{https://doi.org/rwb5}{https://doi.org/rwb5}}
+
+\medskip\noindent\rule{\linewidth}{0.4pt}\medskip
+
+}
+
+\end{center}
+
+\normalsize
+
+\vspace{-1.20em}
+
+{\centering\subsection*{Introducción}}\addcontentsline{toc}{subsection}{Introducción}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent La mecánica clásica se divide según su formalismo matemático en: mecánica newtoniana (también llamada mecánica vectorial), mecánica d'alembertiana (también llamada mecánica relacional), mecánica lagrangiana y mecánica hamiltoniana (todos estos modelos son observacionalmente equivalentes entre sí). Este artículo presenta un análisis lógico, epistemológico y ontológico de la mecánica newtoniana en particular y de la física teórica en general (principalmente, este artículo presenta un análisis lógico, epistemológico y ontológico de la dinámica newtoniana de la partícula para sistemas de referencia inerciales y no inerciales).
+
+\vspace{+1.20em}
+
+{\centering\subsection*{PARTE I}}\addcontentsline{toc}{subsection}{PARTE I}
+
+\vspace{+1.20em}
+
+\hypertarget{T01}{}{\centering\subsection*{Primera Ley de Newton}}\addcontentsline{toc}{subsection}{Primera Ley de Newton}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textit{Toda partícula permanece en su estado de reposo o de movimiento rectilíneo uniforme si sobre la partícula no actúa fuerza alguna.}
+
+\vsps \par \noindent Siempre consideré a esta ley como redundante e innecesaria porque siempre consideré que la primera ley de Newton se deducía de la segunda ley de Newton.~\hyperlink{N111}{[N111]}
+
+\vsps \par \noindent Sin embargo, luego de leer un artículo del físico argentino Hugo Alberto Fernández \hyperlink{R02}{[R02]} reflexioné sobre sus comentarios respecto a la primera ley de Newton y llegué a la conclusión de que la primera ley de Newton no era redundante ni innecesaria (más allá incluso de su gran importancia histórica).
+
+\vsps \par \noindent La segunda ley de Newton es una proposición lógica del tipo: "Si pasa A entonces pasa B" (también llamada proposición condicional) \hyperlink{R03}{[R03]}. Donde A es que actúe una fuerza neta sobre una partícula (esté esta fuerza neta equilibrada o no) y B es la aceleración de la partícula. Por lo tanto, la segunda ley de Newton solamente establece qué sucede con el estado de movimiento de una partícula cuando sobre la partícula actúan fuerzas (estén estas fuerzas equilibradas o no), pero la segunda ley de Newton no establece qué tipo de movimiento debe tener una partícula cualquiera cuando sobre ella no actúa fuerza alguna. Por lo tanto, siguiendo otra vez la lógica: "Si no pasa A entonces puede ser que pase B o que no pase B". Es decir, según la segunda ley de Newton y la lógica, si sobre una partícula cualquiera no actúa fuerza alguna entonces la partícula puede estar en un estado de reposo, de movimiento rectilíneo uniforme o de aceleración. Y lo mejor de todo es que, sea cual sea el estado en que se encuentre la partícula (en ausencia total de fuerzas sobre ella), ninguno de estos tres estados refutaría la segunda ley de Newton \hyperlink{R04}{[R04]} porque la segunda ley de Newton trata solamente cuando sobre cualquier partícula actúan fuerzas (estén estas fuerzas equilibradas o no) y no cuando sobre la partícula no actúa fuerza alguna.
+
+\vsps \par \noindent Y es justamente aquí donde la primera ley de Newton viene al rescate, dejando de ser una ley redundante e innecesaria, puesto que la primera ley de Newton sí establece qué sucede con una partícula cualquiera cuando sobre ella no actúa fuerza alguna.
+
+\vsps \par \noindent Sin embargo, el asunto con la primera ley de Newton no ha terminado aún, porque en nuestro Universo no existe ni una sola partícula sobre la cual no actúe fuerza alguna; sobre una partícula siempre actúan fuerzas (gravitatorias, eléctricas, etc.) por más pequeñas que sean, lo que hace imposible hallar experimentalmente una partícula sobre la cual no actúe fuerza alguna. Por más que muchos físicos, incluso el mismo Einstein \hyperlink{R06}{[R06]}, utilicen la primera ley de Newton principalmente para poder definir experimentalmente a un sistema de referencia inercial, afirmando que si una partícula es alejada infinitamente de las demás partículas entonces sobre esta partícula no actuará fuerza alguna y, por lo tanto, todo sistema de referencia en el cual esta partícula esté en reposo o en movimiento rectilíneo uniforme será un sistema de referencia inercial. Sin embargo, la verdad es otra: según la ley de gravitación universal de Newton, por más que se aleje mucho una partícula de las demás partículas, actuarán sobre esta partícula fuerzas gravitatorias, por más que sean necesarias observarlas con un microscopio electrónico (es un decir), siempre actuarán sobre la partícula fuerzas gravitatorias. Pero se está aclarando que la partícula es alejada infinitamente de las demás partículas; de acuerdo, pero para poder determinar su estado de movimiento el observador necesita de reglas y relojes, como bien lo ha aclarado Einstein \hyperlink{R07}{[R07]}. Por lo tanto, esas reglas y esos relojes que determinarán experimentalmente el estado de movimiento de la partícula de prueba ejercerán también fuerzas gravitatorias sobre la partícula de prueba (por más pequeñas que sean) y eso también hará imposible poder afirmar que experimentalmente sobre la partícula de prueba no actúa fuerza alguna.
+
+\vsps \par \noindent Por lo tanto, la primera ley de Newton tal como fue enunciada en este artículo solamente puede ser corroborada o refutada en un Universo donde es posible encontrar partículas en las cuales no actúe fuerza alguna sobre ellas. Consecuentemente, la primera ley de Newton enunciada arriba debe ser reformulada para que pueda ser corroborada o refutada en un Universo (el nuestro) donde no es posible encontrar partículas en las cuales no actúe fuerza alguna sobre ellas. Para no alargar y complicar aún más este problema, se enunciará a continuación la primera ley de Newton para que pueda ser corroborada o refutada en ambos tipos de Universo.
+
+\vsps \par \noindent \textit{Toda partícula permanece en su estado de reposo o de movimiento rectilíneo uniforme si sobre la partícula no actúa fuerza alguna o si las fuerzas que actúan sobre la partícula están equilibradas.}
+
+\vsps \par \noindent Pero volvemos al tema inicial del artículo, porque tal como está enunciada ahora la primera ley de Newton entonces se puede afirmar que en nuestro Universo la primera ley de Newton se deduce de la segunda ley de Newton, puesto que si las fuerzas que actúan sobre una partícula están equilibradas entonces la fuerza neta es igual a cero y, por lo tanto, la aceleración de la partícula es también igual a cero, lo que significa que la partícula está en un estado de reposo o de movimiento rectilíneo uniforme.
+
+\vsps \par \noindent Esto que parece ser una falla de la dinámica newtoniana puede ser algo bueno, porque ahora es posible unificar la primera ley de Newton con la segunda ley de Newton (es decir, incluir la primera ley de Newton en la segunda ley de Newton). Luego, para que la segunda ley de Newton pueda ser corroborada o refutada en un tipo de Universo en el cual es posible encontrar partículas sobre las cuales no actúe fuerza alguna, solamente habría que hacer la siguiente aclaración: en la segunda ley de Newton, si sobre una partícula no actúa fuerza alguna entonces esto debe ser interpretado como si una fuerza neta igual a cero actuara sobre la partícula.
+
+\vspace{+1.20em}
+
+\hypertarget{T02}{}{\centering\subsection*{Segunda Ley de Newton}}\addcontentsline{toc}{subsection}{Segunda Ley de Newton}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textit{Toda fuerza neta ${\mathbf{F}}_i$ que actúa sobre una partícula $i$ de masa inercial $m_i$ produce en la partícula $i$ una aceleración ${\vec{a}}_{\hspace{+0.045em}i}$ de acuerdo a la siguiente ecuación: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$}
+
+\vsps \par \noindent En primer lugar, se hace la aclaración de que si sobre la partícula $i$ no actúa fuerza alguna entonces esto debe ser interpretado como si una fuerza neta igual a cero ${\mathbf{F}}_i$ actuara sobre la partícula $i$ (tal como se ha propuesto en la sección anterior y quedando, por lo tanto, la primera ley de Newton incluida desde un punto de vista lógico en la segunda ley de Newton).
+
+\vsps \par \noindent En segundo lugar, se hace también la aclaración de que la fuerza neta de las fuerzas reales ${\mathbf{F}}_i$ está en negrita y que la aceleración ordinaria ${\vec{a}}_{\hspace{+0.045em}i}$ no está en negrita (sino con flecha vector) porque en la dinámica newtoniana toda fuerza real es invariante bajo transformaciones entre sistemas de referencia inerciales y no inerciales, en cambio toda aceleración ordinaria no es invariante bajo transformaciones entre sistemas de referencia inerciales y no inerciales (esto se explicará más detalladamente en una sección posterior).
+
+\vsps \par \noindent En tercer lugar, la teoría establece por definición que la masa inercial de una partícula es un escalar que actúa como una constante característica de la misma. Es fundamental aclarar que esta constancia se postula como una definición estructural del modelo y no como un principio derivado de la experiencia; la teoría misma no predice ni calcula qué valor numérico debe tener dicha masa, por lo que su cuantificación queda enteramente a cargo de la investigación experimental.~\hyperlink{N121}{[N121]}
+
+\vsps \par \noindent A partir de allí, es la experiencia la que nos aporta los hechos fundamentales sobre este parámetro:
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item Muestra que la masa inercial es siempre estrictamente positiva (la existencia de masas negativas no refutaría lógicamente la segunda ley, pero una masa igual a cero introduciría una singularidad insalvable en la interpretación operativa de la ecuación).
+
+  \vspl \item Confirma que el valor de la masa inercial depende de cada partícula en particular (aunque lógicamente la teoría admitiría que todas las partículas posean idéntico valor sin dejar por ello de ser consistente).
+
+  \vspl \item Constata que la masa inercial es una magnitud aditiva; es decir, que la masa inercial de un sistema compuesto por varias partículas equivale a la suma aritmética de las masas inerciales individuales de cada una de sus partes constituyentes (cabe destacar que esta propiedad de aditividad estricta es exclusiva de la mecánica clásica, ya que en marcos teóricos avanzados como la teoría de la relatividad especial deja de cumplirse rigurosamente).
+
+  \vspl \item Constata también que la masa inercial es una magnitud invariante bajo transformaciones entre sistemas de referencia, tanto inerciales como no inerciales.
+
+\end{itemize}
+
+\vsps \par \noindent Si no fijáramos la masa inercial como constante por definición teórica, ante cualquier anomalía en la aceleración podríamos inventar que "la masa inercial cambió en ese instante" para salvar la ecuación $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$. Al definir la masa inercial como una propiedad constante e intrínseca de la partícula, la ecuación queda expuesta a la contrastación empírica real \hyperlink{R04}{[R04]}.
+
+\vsps \par \noindent En cuarto lugar, es imperativo señalar una tensión lógica recurrente en la formulación tradicional de la mecánica: las leyes de Newton invocan permanentemente el concepto de fuerza, pero la teoría clásica no ofrece una definición formal e independiente para la magnitud fuerza (siendo el recurso al dinamómetro una mera herramienta de medición operativa y ya metodológicamente insuficiente para una fundamentación conceptual).
+
+\vsps \par \noindent Ante este vacío, es habitual que diversos textos definan a la segunda ley de Newton directamente como la ecuación que define a la fuerza. Sin embargo, desde un punto de vista epistemológico y de lógica formal, esto es insostenible: una proposición no puede ser simultáneamente una definición tautológica y una ley empírica refutable.
+
+\vsps \par \noindent Si la segunda ley de Newton se reduce a una definición operativa de fuerza, la ecuación pierde inmediatamente su carácter de principio físico contrastable con la experiencia. Para que la segunda ley de Newton conserve su estatus científico y empírico, la fuerza neta debe concebirse \textit{a priori} como la resultante de interacciones reales (como la gravitatoria, la electrostática, etc.), quedando la segunda ley de Newton como el puente estrictamente empírico que vincula dichas interacciones reales con la aceleración observada.
+
+\vsps \par \noindent En síntesis, la fundamentación epistemológica de la segunda ley de Newton descansa sobre tres pilares conceptuales:
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item \textbf{La Fuerza Neta $( \, {\mathbf{F}}_i \, )$:} Se concibe \textit{a priori} como la resultante de interacciones reales (las cuales se detallarán en una sección posterior), evitando así convertir a la segunda ley de Newton en una mera definición tautológica.
+
+  \vspl \item \textbf{La Masa Inercial $( \, m_i \, )$:} Se postula teóricamente como una magnitud escalar constante e intrínseca de la partícula. Esta elección otorga elegancia y rigidez conceptual al modelo, resultando indispensable para que la relación $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ mantenga su estatus de principio físico falsable y contrastable con la experiencia.
+
+  \vspl \item \textbf{La Estructura Causal $( \, {\mathbf{F}}_i \to m_i \to {\vec{a}}_{\hspace{+0.045em}i} \, )$:} La relación funcional no es una mera igualdad matemática simétrica, sino un modelo dinámico donde la \textbf{Fuerza} actúa como \textit{causa}, la \textbf{Masa Inercial} como la \textit{resistencia} intrínseca de la partícula a cambiar su estado de movimiento, y la \textbf{Aceleración} como el \textit{efecto} observable resultante.
+
+\end{itemize}
+
+\vspace{+1.20em}
+
+\hypertarget{T03}{}{\centering\subsection*{Tercera Ley de Newton}}\addcontentsline{toc}{subsection}{Tercera Ley de Newton}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textit{Si una partícula $i$ ejerce una fuerza ${\mathbf{F}_{j\hspace{+0.090em}i}}$ sobre otra partícula $j$ entonces la partícula $j$ ejerce una fuerza $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ igual y de sentido contrario sobre la partícula $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$}
+
+\vsps \par \noindent A diferencia de la segunda ley de Newton, la tercera ley no se formula en términos de la fuerza neta que actúa sobre una partícula, sino en términos de \textbf{fuerzas de interacción individuales y recíprocas} entre pares de partículas.
+
+\vsps \par \noindent Al analizar la estructura formal de esta ley, destacan cuatro aspectos epistemológicos centrales:
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item \textbf{Identidad de la interacción:} A pesar de que la ley no lo establece de forma explícita, se entiende que el par de fuerzas de acción y reacción pertenece exactamente al mismo tipo de interacción física. Por ejemplo, si la partícula $i$ ejerce una fuerza gravitatoria sobre $j$, la reacción de $j$ sobre $i$ es también de origen gravitatorio y no de otro tipo.
+
+  \vspl \item \textbf{Simetría débil:} En su enunciado general (\textit{versión débil}), la ley únicamente satisface la igualdad vectorial opuesta $( \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, )$, lo cual es condición necesaria y suficiente para deducir el teorema de \textbf{conservación del momento lineal} del sistema aislado.
+
+  \vspl \item \textbf{Simetría fuerte:} Sin embargo, para deducir la \textbf{conservación del momento angular}, se requiere que la ley se cumpla en su \textit{versión fuerte}; es decir, que ambas fuerzas actúen además a lo largo de la misma línea recta que une geométricamente a ambas partículas $( \, \vec{r}_{j} \times {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, \vec{r}_{i} \times {\mathbf{F}_{i\hspace{-0.030em}j}} \, )$.
+
+  \vspl \item \textbf{Instantaneidad de la interacción:} La formulación clásica asume implícitamente que el efecto de la fuerza se propaga de manera instantánea a través del espacio (acción a distancia), de modo que el par de fuerzas recíprocas opera de forma simultánea sin retraso temporal.
+
+\end{itemize}
+
+\vsps \par \noindent Por otra parte, cabe destacar que la tercera ley de Newton no constituye una ley sobre la cinemática de las partículas, sino que establece una \textbf{característica estructural inherente a las interacciones reales} en la mecánica clásica. Por lo tanto, del mismo modo que la primera ley fue absorbida lógicamente por la segunda, es de esperar que al formular de manera rigurosa las fuerzas de la naturaleza (que se abordarán en la próxima sección), la tercera ley deje de ser un axioma independiente y sea absorbida como una consecuencia derivada de la estructura misma de cada interacción.
+
+\vsps \par \noindent Finalmente, es fundamental comprender que la eventual invalidez o violación de la tercera ley de Newton no compromete en absoluto la validez de la segunda ley (ni, por extensión, de la primera). A pesar de la creencia tradicional que presenta a las tres leyes como un bloque monolítico e indisoluble, la dinámica de una partícula opera de manera plenamente consistente a través de $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$, aun cuando los principios de acción y reacción (en sus versiones débil y fuerte) dejen de cumplirse universalmente.~\hyperlink{N131}{[N131]}
+
+\vspace{+1.20em}
+
+\hypertarget{T04}{}{\centering\subsection*{Fuerzas de la Naturaleza}}\addcontentsline{toc}{subsection}{Fuerzas de la Naturaleza}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En el desarrollo didáctico habitual de la física suele calificarse a expresiones como la ley de gravitación universal de Newton o la ley de Coulomb como "leyes empíricas descubiertas experimentalmente". Sin embargo, bajo un análisis epistemológico riguroso, \textbf{dichas formulaciones no operan como leyes empíricas inductivas, sino como definiciones constitutivas del modelo físico}.
+
+\vsps \par \noindent En efecto, para que una expresión como $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} = -\,G \, \frac{m_i \, m_j}{r_{ij}^2} \, \hat{\mathbf{r}}_{ij} \, )$ pudiera corroborarse experimentalmente como una ley empírica independiente, sería necesario medir de manera autónoma ambos miembros de la igualdad: por un lado, los parámetros y variables del miembro derecho (~masas gravitatorias, posiciones y la constante de gravitación~) y, por otro, el valor de la fuerza individual de interacción $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \, )$ del miembro izquierdo. Sin embargo, las fuerzas individuales de interacción —e incluso la propia fuerza neta— no son magnitudes directamente observables ni medibles al margen de la dinámica; por consiguiente, dicha expresión no constituye un enunciado empírico contrastable por sí solo, sino la \textbf{definición constitutiva} del término de fuerza gravitatoria $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \,\doteq\, -\,G \, \frac{m_i \, m_j}{r_{ij}^2} \, \hat{\mathbf{r}}_{ij} \, )$.
+
+\vsps \par \noindent En consecuencia, para poder contrastar la dinámica con la realidad, la teoría requiere establecer un \textbf{conjunto cerrado y explícito de definiciones de interacción}, donde cada fuerza específica $( \, {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij} \,\doteq\, \dots \, )$ que actúa sobre una partícula $i$ (~ejercida por otra partícula $j$~) queda definida mediante parámetros intrínsecos de las partículas (~tales como masas gravitatorias o cargas eléctricas~) y variables cinemáticas (~tales como posiciones relativas~).~\hyperlink{N141}{[N141]}
+
+\vsps \par \noindent A partir de este conjunto de interacciones, se define formalmente la \textbf{fuerza neta} $( \, {\mathbf{F}}_{\hspace{+0.045em}i} \, )$ que actúa sobre una partícula $i$ como la suma vectorial de dichas interacciones:
+
+\vsps \par \noindent ${\mathbf{F}}_{\hspace{+0.045em}i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij}$
+
+\vsps \par \noindent El carácter \textit{cerrado} de esta definición cumple una función epistemológica vital: impide que la teoría introduzca "fuerzas \textit{ad hoc}" improvisadas para justificar desviaciones experimentales inesperadas, garantizando así que la segunda ley de Newton $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ opere como un verdadero principio empírico refutable. Si la aceleración observada $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ difiere de la predicha por el conjunto cerrado de interacciones, es el modelo entero el que queda expuesto a la refutación experimental.
+
+\vsps \par \noindent En síntesis, estas definiciones operan básicamente como un \textbf{puente conceptual}: conectan los parámetros métricos y geométricos de las interacciones con el producto	$( \, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$. De este modo, lo que la experiencia pone verdaderamente a prueba de manera global es la segunda ley de Newton en su versión desarrollada y aproximada (~descartando los miles de millones de términos cuyas interacciones valen prácticamente cero~).~\hyperlink{N142}{[N142]}
+
+\vsps \par \noindent Del mismo modo, en lo que respecta a la interacción mutua, esta estructura revela por qué \textbf{la tercera ley de Newton no es un axioma independiente, sino una consecuencia deducible de cada definición de interacción}. Al formular explícitamente cada función de fuerza por pares $( \, {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij} \, )$, es la propia estructura matemática de esa definición la que determina si la interacción satisface el principio de acción y reacción en su versión débil $( \, {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{j\hspace{+0.090em}i} \,=\, -\,{\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i\hspace{-0.030em}j} \, )$, en su versión fuerte (~si además apunta en la dirección de la recta que une ambas partículas~), o si no lo satisface.
+
+\vsps \par \noindent Por último, esta concepción epistemológica esclarece cómo se comporta la teoría frente a la refutación empírica. Al sostener un conjunto cerrado de definiciones de interacción, cualquier discrepancia sistemática entre la aceleración predicha y la observada obliga a una bifurcación estricta: o bien se amplía formalmente el conjunto incorporando una nueva interacción constitutiva debidamente acoplada, o bien se reconoce que se han alcanzado los límites estructurales de validez del propio paradigma, cediendo el paso a marcos teóricos más profundos.
+
+\vspace{+1.20em}
+
+{\centering\subsection*{PARTE II}}\addcontentsline{toc}{subsection}{PARTE II}
+
+\vspace{+1.20em}
+
+\hypertarget{T05}{}{\centering\subsection*{Ecuación de Movimiento}}\addcontentsline{toc}{subsection}{Ecuación de Movimiento}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textit{Toda fuerza neta ${\mathbf{F}}_i$ que actúa sobre una partícula $i$ de masa inercial $m_i$ produce en la partícula $i$ una aceleración ${\vec{a}}_{\hspace{+0.045em}i}$ de acuerdo a la siguiente ecuación: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$}
+
+\vsps \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+\hypertarget{T06}{}{\centering\subsection*{Problema Teórico}}\addcontentsline{toc}{subsection}{Problema Teórico}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+\hypertarget{T07}{}{\centering\subsection*{Solución Teórica 1}}\addcontentsline{toc}{subsection}{Solución Teórica 1}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+\hypertarget{T08}{}{\centering\subsection*{Solución Teórica 2}}\addcontentsline{toc}{subsection}{Solución Teórica 2}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+{\centering\subsection*{PARTE III}}\addcontentsline{toc}{subsection}{PARTE III}
+
+\vspace{+1.20em}
+
+\hypertarget{T09}{}{\centering\subsection*{Momento Lineal}}\addcontentsline{toc}{subsection}{Momento Lineal}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+\hypertarget{T10}{}{\centering\subsection*{Momento Angular}}\addcontentsline{toc}{subsection}{Momento Angular}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+\hypertarget{T11}{}{\centering\subsection*{Trabajo y Energía}}\addcontentsline{toc}{subsection}{Trabajo y Energía}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+\hypertarget{T12}{}{\centering\subsection*{Leyes de Conservación}}\addcontentsline{toc}{subsection}{Leyes de Conservación}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+{\centering\subsection*{PARTE IV}}\addcontentsline{toc}{subsection}{PARTE IV}
+
+\vspace{+1.20em}
+
+\hypertarget{O0}{}{\centering\subsection*{Observaciones Generales}}\addcontentsline{toc}{subsection}{Observaciones Generales}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\vspace{+1.20em}
+
+\hypertarget{B0}{}{\centering\subsection*{Referencias y Bibliografía}}\addcontentsline{toc}{subsection}{Referencias y Bibliografía}
+
+\vspace{+1.20em}
+
+\hypertarget{R01}{}\vspz \par \noindent [R01] I. Newton, Principios Matemáticos de la Filosofía Natural, (1687).
+
+\hypertarget{R02}{}\vsps \par \noindent [R02] H. Fernández, Curso de Relatividad Especial, (2016).
+
+\hypertarget{R03}{}\vsps \par \noindent [R03] I. Copi, Introducción a la Lógica, (2011).
+
+\hypertarget{R04}{}\vsps \par \noindent [R04] K. Popper, La Lógica de la Investigación Científica, (1934).
+
+\vsps \par \noindent [R05] T. Kuhn, La Estructura de las Revoluciones Científicas, (1962).
+
+\hypertarget{R06}{}\vsps \par \noindent [R06] A. Einstein, Sobre la Teoría de la Relatividad Especial y General, (1916).
+
+\hypertarget{R07}{}\vsps \par \noindent [R07] A. Einstein, Sobre la Electrodinámica de los Cuerpos en Movimiento, (1905).
+
+\hypertarget{R08}{}\vsps \par \noindent [R08] E. Mach, La Ciencia de la Mecánica, (1883).
+
+\vsps \par \noindent [R09] H. Goldstein, Mecánica Clásica, (1950).
+
+\vsps \par \noindent [R10] A. French, Mecánica Newtoniana, (1971).
+
+\vsps \par \noindent [R11] J. Taylor, Mecánica Clásica, (2005).
+
+\hypertarget{R12}{}\vsps \par \noindent [R12] A. Assis, Mecánica Relacional (~Mach-Weber~), (1999).~\href{https://www.ifi.unicamp.br/~assis/Relational-Mechanics-Mach-Weber.pdf}{[~PDF~]}~(~6~MB~)
+
+\vsps \par \noindent [R13] A. Tobla, Magnitudes Lineales, Radiales \& Escalares, (2015).~\href{https://atorassa.github.io/physics-authors/tobla/spanish/pdf/01.pdf}{[~PDF~]}
+
+\hypertarget{R14}{}\vsps \par \noindent [R14] A. Tobla, Sobre La Mecánica Relacional, (2024).~\href{https://atorassa.github.io/physics-authors/tobla/spanish/pdf/05.pdf}{[~PDF~]}
+
+\hypertarget{R15}{}\vsps \par \noindent [R15] A. Tobla, Una Reformulación de la Mecánica Clásica (~I~\&~II~), (2024).~\href{https://atorassa.github.io/physics-authors/tobla/spanish/pdf/02.pdf}{[~PDF~]}
+
+\hypertarget{R16}{}\vsps \par \noindent [R16] A. Tobla, Una Reformulación de la Mecánica Clásica (~III~\&~IV~), (2024).~\href{https://atorassa.github.io/physics-authors/tobla/spanish/pdf/03.pdf}{[~PDF~]}
+
+\hypertarget{R17}{}\vsps \par \noindent [R17] A. Torassa, Sobre La Mecánica Clásica, (1996).~\href{https://atorassa.github.io/physics-authors/torassa/spanish/pdf/01.pdf}{[~PDF~]}
+
+\vsps \par \noindent [R18] A. Torassa, Ecuación General de Movimiento, (2013).~\href{https://atorassa.github.io/physics-authors/torassa/spanish/pdf/22.pdf}{[~PDF~]}
+
+\vsps \par \noindent [R19] A. Torassa, Una Reformulación de la Mecánica Clásica, (2014).~\href{https://atorassa.github.io/physics-authors/torassa/spanish/pdf/45.pdf}{[~PDF~]}
+
+\hypertarget{R20}{}\vsps \par \noindent [R20] A. Torassa, Sobre Campos, Masa Gravitatoria y Masa Inercial, (2025).~\href{https://aphysica.github.io/torassa/pdf/204v1es.pdf}{[~PDF~]}
+
+\hypertarget{R21}{}\vsps \par \noindent [R21] A. Torassa, Mecánica Clásica (~Definiciones Generales~), (2011).~\href{https://atorassa.github.io/physics-authors/torassa/spanish/pdf/18.pdf}{[~PDF~]}
+
+\hypertarget{R22}{}\vsps \par \noindent [R22] A. Blato, Sobre el Principio de Mínima Acción, (2015).~\href{https://atorassa.github.io/physics-authors/blato/spanish/pdf/02.pdf}{[~PDF~]}
+
+\hypertarget{R23}{}\vsps \par \noindent [R23] A. Kinetic, Magnitudes Escalares, (2025).~\href{https://akinetic.github.io/scalar-magnitudes/es/trabajo.pdf}{[~PDF~]}
+
+\hypertarget{R24}{}\vsps \par \noindent [R24] A. Kinetic, Magnitudes Relacionales, (2025).~\href{https://akinetic.github.io/relational-magnitudes/es/trabajo.pdf}{[~PDF~]}
+
+\vsps \par \noindent [B01] J. Kepler, Nueva Astronomía, (1609).
+
+\vsps \par \noindent [B02] G. Galilei, Dos Nuevas Ciencias, (1638).
+
+\vsps \par \noindent [B03] J. D'Alembert, Tratado de Dinámica, (1743).
+
+\vsps \par \noindent [B04] J. Lagrange, Mecánica Analítica, (1788).
+
+\vsps \par \noindent [B05] W. Hamilton, Sobre un Método General en Dinámica, (1834).
+
+\vsps \par \noindent [B06] M. Ostrogradski, Teorema de Ostrogradski, (1850).
+
+\vsps \par \noindent [B07] R. Descartes, Discurso del Método, (1637).
+
+\vsps \par \noindent [B08] D. Hume, Tratado de la Naturaleza Humana, (1739).
+
+\vsps \par \noindent [B09] I. Kant, Crítica de la Razón Pura, (1781).
+
+\vsps \par \noindent [B10] G. Hegel, Fenomenología del Espíritu, (1807).
+
+\vsps \par \noindent [B11] L. Wittgenstein, Tratado Lógico-Filosófico, (1921).
+
+\vsps \par \noindent [B12] A. Carpio, Principios de Filosofía, (1974).
+
+\vspace{+1.20em}
+
+\hypertarget{N0}{}{\centering\subsection*{Notas y Aclaraciones}}\addcontentsline{toc}{subsection}{Notas y Aclaraciones}
+
+\vspace{+1.20em}
+
+\hypertarget{N111}{}\vspz \par \noindent \textbf{[N111]}
+
+\vsps \par \noindent La primera ley de Newton (~y sobre todo de Galileo Galilei, claro está~) tiene una enorme importancia histórica puesto que establece, al contrario de lo que postulaba la filosofía de Aristóteles, que una partícula para continuar en su estado de movimiento rectilíneo uniforme no necesita de ningún agente externo. Por lo tanto, esta ley cambió totalmente la manera de concebir el Universo. Pero pasaron más de 300 años desde la publicación de Newton \hyperlink{R01}{[R01]} y este artículo es un análisis contemporáneo. Además, la primera ley de Newton no se postuló tal como se postula en este artículo, puesto que este artículo no pretende ser una descripción histórica detallada de la mecánica clásica sino más bien un análisis teórico-filosófico de la mecánica clásica.
+
+\hypertarget{N121}{}\vsps \par \noindent \textbf{[N121]}
+
+\vsps \par \noindent Existe un enfoque epistemológico alternativo (~asociado históricamente a planteos de tipo machiano \hyperlink{R08}{[R08]}~) en el que la masa inercial no se define \textit{a priori} por la teoría, sino que se deduce empíricamente al constatar experimentalmente que el cociente entre la fuerza neta y la aceleración obtenida sobre una misma partícula resulta ser un valor constante $( \, \|{{\mathbf{F}}_i}\| \hspace{+0.060em} / \|{\vec{a}}_{\hspace{+0.045em}i}\| \,=\, k_{\hspace{+0.045em}i} \, )$, definiendo luego a esa constante experimental como la masa inercial $( \, m_i \doteq k_{\hspace{+0.045em}i} \, )$. Sin embargo, este trabajo no adopta ese camino porque la vía empírica tropieza con un obstáculo insalvable: en estados de reposo o de movimiento rectilíneo uniforme (MRU), la aceleración $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ es nula, lo que vuelve inaplicable el cociente operacional e impide definir la masa inercial en esos estados. Más grave aún, como la aceleración $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ no es una cantidad invariante bajo transformaciones entre sistemas de referencia, definir la masa inercial $( \, m_i \, )$ a partir de $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ convertiría a una propiedad supuestamente intrínseca de la materia en una magnitud dependiente del observador, destruyendo su estatus de constante escalar característica de la partícula. Según este trabajo, definir \textit{a priori} la masa inercial como una constante escalar e intrínseca de la partícula (tal como son definidas la carga eléctrica y la masa gravitatoria) es la única vía para evitar este caos cinemático y preservar la consistencia lógica de la dinámica.
+
+\hypertarget{N131}{}\vsps \par \noindent \textbf{[N131]}
+
+\vsps \par \noindent Existe una tendencia habitual en los manuales de física clásica a presentar las tres leyes de Newton como un bloque monolítico e indisoluble, sugiriendo de forma implícita que la modificación o falsedad de la tercera ley acarrearía el derrumbe instantáneo de todo el edificio dinámico. Sin embargo, un análisis axiomático riguroso demuestra que esto es epistemológicamente falso.
+
+\vsps \par \noindent Si trazamos un paralelo con la historia de la geometría, la situación de la tercera ley guarda un asombroso parecido con el \textbf{quinto postulado de Euclides} (el postulado de las paralelas). Durante siglos, los geómetras intentaron demostrar que el postulado de las paralelas era un teorema inevitable derivado de los primeros cuatro postulados, creyendo que negarlo era lógicamente imposible. Solamente cuando la matemática se atrevió a prescindir de él y a modificarlo, surgieron las geometrías no euclidianas (como las de Riemann o Lobachevski), revelando que el espacio poseía una estructura geométrica mucho más rica y general de lo que se creía.
+
+\vsps \par \noindent De manera idéntica ocurre en la dinámica clásica:
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item \textbf{La segunda ley no requiere de la tercera para su validez:} La ecuación fundamental de movimiento $( \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ y la definición de masa inercial operan a nivel de la partícula individual en su relación con la fuerza neta. Es perfectamente concebible, desde el punto de vista lógico y formal, desarrollar una dinámica consistente donde las partículas cumplan estrictamente con la proporcionalidad entre fuerza neta y aceleración, \textbf{aun cuando el principio de acción y reacción $( \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, )$ no se cumpla de forma universal}.
+
+  \vspl \item \textbf{Lo que se rompe no es la dinámica, sino el balance de fuerzas internas:} Si en un sistema de partículas la tercera ley deja de cumplirse (~es decir, si ${\mathbf{F}_{j\hspace{+0.090em}i}} \neq - \, {\mathbf{F}_{i\hspace{-0.030em}j}}$~), la consecuencia inmediata no es la invalidez de la segunda ley, sino que las fuerzas internas dejan de cancelarse mutuamente. Esto altera la \textbf{conservación del momento lineal puramente mecánico}, haciendo que el sistema varíe su movimiento global aun cuando se encuentre aislado de influencias externas visibles.
+
+  \vspl \item \textbf{Apertura hacia dinámicas alternativas y teoría de campos:} Reconocer esta independencia axiomática permite concebir y formalizar \textit{dinámicas alternativas} donde la simetría de interacción se rompe sin comprometer el carácter determinista del movimiento \hyperlink{R16}{[R16]}. Esto es precisamente lo que ocurre al estudiar interacciones más complejas —como el electromagnetismo prerrelativista o sistemas donde las fuerzas dependen de velocidades y retardos temporales—, donde la tercera ley en su formulación estricta de acción a distancia deja de cumplirse. El "remanente" de momento que parece no conservarse entre las partículas no invalida la mecánica newtoniana, sino que evidencia que el sistema está interactuando con una estructura física subyacente: el campo.
+
+\end{itemize}
+
+\vsps \par \noindent Por lo tanto, la tercera ley de Newton no es un dogma fundacional de la dinámica ni un requisito lógico para la validez de la segunda ley, sino una \textbf{condición de simetría particular} —típica de las fuerzas centrales estáticas— que actúa como puente y bisagra histórica hacia la física de campos. Comprender esta libertad formal libera a la mecánica clásica de su rigidez dogmática y la devuelve a su verdadera categoría: un modelo representativo y deductivo de la naturaleza, flexible y abierto a generalizaciones.
+
+\hypertarget{N141}{}\vsps \par \noindent \textbf{[N141]}
+
+\vsps \par \noindent A modo de hoja de ruta metodológica, consideremos un universo clásico regido exclusivamente por dos interacciones fundamentales: la gravitatoria y la electrostática.
+
+\vsps \par \noindent \textbf{Modelo ejemplar de un conjunto cerrado: Gravitación y Electrostática.}
+
+\vsps \par \noindent \textbf{1. Interacción gravitatoria:} La fuerza gravitatoria $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \, )$ ejercida sobre una partícula $i$ por otra partícula $j$ queda establecida mediante la siguiente definición constitutiva:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \,\doteq\, -\,G \, \dfrac{m_i \, m_j}{\|\vec{r}_i - \vec{r}_j\|^3} \, (\vec{r}_i - \vec{r}_j)$
+
+\vsps \par \noindent donde $G$ se define \textit{a priori} como una constante escalar positiva e intrínseca de la interacción (~denominada históricamente \textit{constante de gravitación universal}~) cuyo valor numérico debe obtenerse experimentalmente $( \, G \approx 6.674 \times 10^{-11}\,\text{N}\cdot\text{m}^2/\text{kg}^2 \, )$; $m_i$ y $m_j$ representan las \textbf{masas gravitatorias} de las partículas, definidas \textit{a priori} como parámetros escalares intrínsecos propios de cada partícula cuyo valor numérico debe obtenerse también experimentalmente; y $\vec{r}_i$, $\vec{r}_j$ son sus vectores de posición instantáneos respecto del origen del sistema de referencia $( \, \vec{r}_i \neq \vec{r}_j \, )$.
+
+\vsps \par \noindent La evidencia empírica muestra que la masa gravitatoria es siempre estrictamente positiva $( \, m > 0 \,)$ —dando lugar solamente a atracciones—, que es una magnitud aditiva (~la masa gravitatoria de un sistema compuesto equivale a la suma aritmética de las masas gravitatorias individuales de sus partículas constituyentes~) y que es universalmente proporcional a la masa inercial (~principio de equivalencia débil, que permite igualar ambas escalas mediante una elección adecuada de $G$~).
+
+\vsps \par \noindent Asimismo, al depender exclusivamente de escalares invariantes y dado que en la cinemática clásica las posiciones relativas $( \, \vec{r}_i - \vec{r}_j \, )$ son invariantes ante cualquier cambio de sistema de referencia, se deduce inmediatamente que el vector ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij}$ conserva su invarianza plena en todo sistema de referencia.
+
+\vsps \par \noindent Por otro lado, al intercambiar los índices $i \leftrightarrow j$, la estructura algebraica de la definición arroja directamente ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{j\hspace{+0.090em}i} = - \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i\hspace{-0.030em}j}$ a lo largo de la recta que une ambas partículas, satisfaciendo así la tercera ley de Newton en su \textbf{versión fuerte} (~y, por ende, en su versión débil~).
+
+\vsps \par \noindent Finalmente, la fuerza gravitatoria neta $( \, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}i} \, )$ que actúa sobre la partícula $i$ queda definida por:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} \,=\, -\,G \, \sum_{j \neq i} \dfrac{m_i \, m_j}{\|\vec{r}_i - \vec{r}_j\|^3} \, (\vec{r}_i - \vec{r}_j)$
+
+\vsps \par \noindent donde ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}i}$ resulta de sumar las contribuciones de todas las demás partículas $j$ del sistema sobre la partícula $i$.
+
+\vsps \par \noindent \textbf{2. Interacción electrostática:} La fuerza electrostática $( \, {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} \, )$ ejercida sobre una partícula $i$ por otra partícula $j$ queda establecida mediante la siguiente definición constitutiva:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} \,\doteq\, k_e \, \dfrac{q_i \, q_j}{\|\vec{r}_i - \vec{r}_j\|^3} \, (\vec{r}_i - \vec{r}_j)$
+
+\vsps \par \noindent donde $k_e$ se define \textit{a priori} como una constante escalar positiva e intrínseca de la interacción (~denominada históricamente \textit{constante de Coulomb}~) cuyo valor numérico debe obtenerse experimentalmente $( \, k_e \approx 8.987 \times 10^{9}\,\text{N}\cdot\text{m}^2/\text{C}^2 \, )$; $q_i$ y $q_j$ representan las \textbf{cargas eléctricas} de las partículas, definidas \textit{a priori} como parámetros escalares intrínsecos propios de cada partícula cuyo valor numérico debe obtenerse también experimentalmente; y $\vec{r}_i$, $\vec{r}_j$ son sus vectores de posición instantáneos respecto del origen del sistema de referencia $( \, \vec{r}_i \neq \vec{r}_j \, )$.
+
+\vsps \par \noindent La evidencia empírica muestra que la carga eléctrica puede ser positiva, negativa o nula $( \, q \in \mathbb{R} \, )$, dando lugar tanto a repulsiones como a atracciones (~o a ausencia de interacción electrostática cuando alguna de las cargas es neutra~), y que es una magnitud aditiva (~la carga eléctrica de un sistema compuesto equivale a la suma algebraica de las cargas individuales de sus partículas constituyentes~).
+
+\vsps \par \noindent Asimismo, al depender exclusivamente de escalares invariantes y dado que en la cinemática clásica las posiciones relativas $( \, \vec{r}_i - \vec{r}_j \, )$ son invariantes ante cualquier cambio de sistema de referencia, se deduce inmediatamente que el vector ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij}$ conserva su invarianza plena en todo sistema de referencia.
+
+\vsps \par \noindent Por otro lado, al intercambiar los índices $i \leftrightarrow j$, la estructura algebraica de la definición arroja directamente ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{j\hspace{+0.090em}i} = - \, {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i\hspace{-0.030em}j}$ a lo largo de la recta que une ambas partículas, satisfaciendo así la tercera ley de Newton en su \textbf{versión fuerte} (~y, por ende, en su versión débil~).
+
+\vsps \par \noindent Finalmente, la fuerza electrostática neta $( \, {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}i} \, )$ que actúa sobre la partícula $i$ queda definida por:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} \,=\, k_e \, \sum_{j \neq i} \dfrac{q_i \, q_j}{\|\vec{r}_i - \vec{r}_j\|^3} \, (\vec{r}_i - \vec{r}_j)$
+
+\vsps \par \noindent donde ${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}i}$ resulta de sumar las contribuciones de todas las demás partículas $j$ del sistema sobre la partícula $i$.
+
+\vsps \par \noindent \textbf{3. Cierre del conjunto y fuerza neta total:} Bajo este conjunto cerrado y explícito de dos definiciones constitutivas, la fuerza neta $( \, {\mathbf{F}}_{\hspace{+0.045em}i} \, )$ que actúa sobre cualquier partícula $i$ del modelo queda unívocamente determinada por:
+
+\vsps \par \noindent ${\mathbf{F}}_{\hspace{+0.045em}i} \,\doteq\, {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}i} + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}i}$
+
+\vsps \par \noindent De este modo, la ecuación dinámica $( \, {\mathbf{F}}_{\hspace{+0.045em}i} = m_i \, \vec{a}_{\hspace{+0.045em}i} \, )$ adquiere contenido empírico pleno y refutable sin margen para términos improvisados.
+
+\hypertarget{N142}{}\vsps \par \noindent \textbf{[N142]}
+
+\vsps \par \noindent Desde una perspectiva puramente lógica y computacional, la formulación de la mecánica clásica puede entenderse como un proceso progresivo de \textbf{compresión y refactorización de código}. Lejos de restar mérito a la arquitectura newtoniana, esta lectura pone en evidencia la brillantez de su diseño: la creación de abstracciones capaces de sintetizar una cantidad inmensa de datos empíricos en una interfaz elegante y ejecutable.
+
+\vsps \par \noindent Para comprender por qué las expresiones particulares (~como la atracción gravitatoria o la fuerza electrostática~) son \textbf{definiciones de modelo} y no leyes fundamentales independientes del movimiento, basta con observar la evolución de la ecuación dinámica en tres niveles de abstracción:
+
+\vsps \par \noindent \textbf{1. El código fuente crudo (Ecuación totalmente descomprimida)}
+
+\vsps \par \noindent En el nivel más elemental e intrínseco, la realidad empírica de un sistema de $n$ partículas no conoce de agrupaciones abstractas. La ecuación de movimiento real para una partícula individual $i$ se presenta de forma totalmente "descomprimida", detallando cada una de las interacciones recíprocas individuales:
+
+\vsps \par \noindent ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{in} \, +$ \\
+ \\
+${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{in} \, + \, \dots \, +$ \\
+ \\
+${\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{in} \, = \, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$
+
+\vsps \par \noindent Este es el "código fuente plano": conceptualmente exacto y puramente empírico, pero operacionalmente intratable. Si intentáramos calcular el movimiento del universo en este nivel, necesitaríamos invocar una línea de código explícita para cada par de partículas existente.
+
+\vsps \par \noindent \textbf{2. Creación de funciones y modularización (Definiciones de las Fuerzas de la Naturaleza)}
+
+\vsps \par \noindent Para evitar la redundancia masiva, la física teórica refactoriza el código agrupando comportamientos idénticos en \textbf{módulos o funciones reutilizables}. Aquí es donde nacen las llamadas "fuerzas de la naturaleza". Por ejemplo, la ley de gravitación universal no constituye un axioma de la dinámica en sí mismo, sino la definición del cuerpo de una función matemática que encapsula un tipo específico de interacción a distancia:
+
+\vsps \par \noindent $\mathrm{function} \:\: {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij}\,(m_i, m_j, {\mathbf{r}}_{ij}) \,\doteq\, -\,G \, \dfrac{m_i \, m_j}{r_{ij}^2} \, \hat{\mathbf{r}}_{ij}$
+
+\vsps \par \noindent Al definir e invocar estos módulos (~gravitatorios, electrostáticos, etc.~), el código original se semi-comprime, reduciendo la sumatoria de interacciones individuales a un conjunto de fuerzas clasificadas por su origen físico:
+
+\vsps \par \noindent $\sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij} \, = \, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$
+
+\vsps \par \noindent \textbf{3. Optimización y abstracción máxima (La Fuerza Neta)}
+
+\vsps \par \noindent Finalmente, el marco newtoniano alcanza su nivel más alto de elegancia al encapsular todo el lado izquierdo de la ecuación en una única variable de interfaz: la \textbf{fuerza neta} $( \, \mathbf{F}_{i} \, )$.
+
+\vsps \par \noindent $\mathbf{F}_{i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij}$
+
+\vsps \par \noindent Consecuentemente, la ecuación de movimiento adquiere su forma célebre y sintética:
+
+\vsps \par \noindent ${\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$
+
+\vsps \par \noindent Bajo este prisma epistemológico, resulta evidente que la segunda ley de Newton es el \textbf{kernel o motor de ejecución principal}, mientras que la fuerza de gravedad y el resto de las interacciones son \textbf{definiciones de entrada (~inputs~)} creadas por los físicos para alimentar dicho motor. Confundir una definición de fuerza con una ley fundamental de la dinámica equivale a confundir el cuerpo de una función auxiliar con el propio compilador.
+
+\vspace{+1.20em}
+
+\hypertarget{AN}{}{\centering\subsection*{Anexos}}\addcontentsline{toc}{subsection}{Anexos}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Anexo I}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Mecánica Newtoniana}}\addcontentsline{toc}{subsubsection}{Mecánica Newtoniana}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{Opción 0 A:} Integrada por [~Las 3 Leyes de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$~] y formulada solamente para [~Los Sistemas Inerciales~]
+
+\vsps \par \noindent 1ra. Ley de Movimiento: Toda partícula permanece en su estado de reposo o de movimiento rectilíneo uniforme si sobre la partícula no actúa fuerza alguna.
+
+\vsps \par \noindent 2da. Ley de Movimiento: Toda fuerza neta ${\mathbf{F}}_i$ que actúa sobre una partícula $i$ de masa inercial $m_i$ produce en la partícula $i$ una aceleración ${\vec{a}}_{\hspace{+0.045em}i}$ de acuerdo a la siguiente ecuación: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent 3ra. Ley de Movimiento: Si una partícula $i$ ejerce una fuerza ${\mathbf{F}_{j\hspace{+0.090em}i}}$ sobre otra partícula $j$ entonces la partícula $j$ ejerce una fuerza $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ igual y de sentido contrario sobre la partícula $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent Newtoniano $\doteq {\mathbf{F}}_i$ (~${\mathbf{F}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales pero ${\vec{a}}_{\hspace{+0.045em}i}$ es solamente invariante bajo transformaciones entre sistemas inerciales~)
+
+\vsps \par \noindent \textbf{Opción 0 B:} Integrada por [~La Ecuación de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$~] y formulada solamente para [~Los Sistemas Inerciales~]
+
+\vsps \par \noindent La Ecuación de Movimiento: Toda fuerza neta ${\mathbf{F}}_i$ que actúa sobre una partícula $i$ de masa inercial $m_i$ produce en la partícula $i$ una aceleración ${\vec{a}}_{\hspace{+0.045em}i}$ de acuerdo a la siguiente ecuación: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent La Ecuación de Movimiento es la 2da. Ley de Movimiento, la 1ra. Ley de Movimiento se deduce de La Ecuación de Movimiento considerando que si sobre una partícula no actúa fuerza alguna entonces la fuerza neta que actúa sobre la partícula es igual a cero y la 3ra. Ley de Movimiento se deduce de Las Fuerzas de la Naturaleza.
+
+\vsps \par \noindent Newtoniano $\doteq {\mathbf{F}}_i$ (~${\mathbf{F}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales pero ${\vec{a}}_{\hspace{+0.045em}i}$ es solamente invariante bajo transformaciones entre sistemas inerciales~)
+
+\vsps \par \noindent \textbf{Opción 1 A:} Integrada por [~Las 3 Leyes de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + Las Fuerzas Ficticias ${\vec{Q}}$~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent 1ra. Ley de Movimiento: Toda partícula permanece en su estado de reposo o de movimiento rectilíneo uniforme si sobre la partícula no actúa fuerza alguna.
+
+\vsps \par \noindent 2da. Ley de Movimiento: Toda fuerza neta ${\vec{F}}_i$ que actúa sobre una partícula $i$ de masa inercial $m_i$ produce en la partícula $i$ una aceleración ${\vec{a}}_{\hspace{+0.045em}i}$ de acuerdo a la siguiente ecuación: $[ \, {\vec{F}}_i \doteq {\mathbf{F}}_i + {\vec{Q}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent 3ra. Ley de Movimiento: Si una partícula $i$ ejerce una fuerza ${\mathbf{F}_{j\hspace{+0.090em}i}}$ sobre otra partícula $j$ entonces la partícula $j$ ejerce una fuerza $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ igual y de sentido contrario sobre la partícula $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent Newtoniano $\doteq {\vec{F}}_i$ (~${\vec{F}}_i$ no es invariante bajo transformaciones entre sistemas inerciales y no inerciales y ${\vec{a}}_{\hspace{+0.045em}i}$ tampoco es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent \textbf{Opción 1 B:} Integrada por [~La Ecuación de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + Las Fuerzas Ficticias ${\vec{Q}}$~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent La Ecuación de Movimiento: Toda fuerza neta ${\vec{F}}_i$ que actúa sobre una partícula $i$ de masa inercial $m_i$ produce en la partícula $i$ una aceleración ${\vec{a}}_{\hspace{+0.045em}i}$ de acuerdo a la siguiente ecuación: $[ \, {\vec{F}}_i \doteq {\mathbf{F}}_i + {\vec{Q}}_i \,=\, m_i \, {\vec{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent La Ecuación de Movimiento es la 2da. Ley de Movimiento, la 1ra. Ley de Movimiento se deduce de La Ecuación de Movimiento considerando que si sobre una partícula no actúa fuerza alguna entonces la fuerza neta que actúa sobre la partícula es igual a cero y la 3ra. Ley de Movimiento se deduce de Las Fuerzas de la Naturaleza.
+
+\vsps \par \noindent Newtoniano $\doteq {\vec{F}}_i$ (~${\vec{F}}_i$ no es invariante bajo transformaciones entre sistemas inerciales y no inerciales y ${\vec{a}}_{\hspace{+0.045em}i}$ tampoco es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent \textbf{Opción 2 A:} Integrada por [~Las 3 Leyes de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + Las Magnitudes Relacionales (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~)~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent 1ra. Ley de Movimiento: Toda partícula permanece en su estado de reposo relacional o de movimiento rectilíneo uniforme relacional si sobre la partícula no actúa fuerza alguna.
+
+\vsps \par \noindent 2da. Ley de Movimiento: Toda fuerza neta ${\mathbf{F}}_i$ que actúa sobre una partícula $i$ de masa inercial $m_i$ produce en la partícula $i$ una aceleración relacional ${\mathbf{a}}_{\hspace{+0.045em}i}$ de acuerdo a la siguiente ecuación: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\mathbf{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent 3ra. Ley de Movimiento: Si una partícula $i$ ejerce una fuerza ${\mathbf{F}_{j\hspace{+0.090em}i}}$ sobre otra partícula $j$ entonces la partícula $j$ ejerce una fuerza $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ igual y de sentido contrario sobre la partícula $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent Newtoniano $\doteq {\mathbf{F}}_i$ (~${\mathbf{F}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales y ${\mathbf{a}}_{\hspace{+0.045em}i}$ también es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent \textbf{Opción 2 B:} Integrada por [~La Ecuación de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + Las Magnitudes Relacionales (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~)~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent La Ecuación de Movimiento: Toda fuerza neta ${\mathbf{F}}_i$ que actúa sobre una partícula $i$ de masa inercial $m_i$ produce en la partícula $i$ una aceleración relacional ${\mathbf{a}}_{\hspace{+0.045em}i}$ de acuerdo a la siguiente ecuación: $[ \, {\mathbf{F}}_i \,=\, m_i \, {\mathbf{a}}_{\hspace{+0.045em}i} \, ]$
+
+\vsps \par \noindent La Ecuación de Movimiento es la 2da. Ley de Movimiento, la 1ra. Ley de Movimiento se deduce de La Ecuación de Movimiento considerando que si sobre una partícula no actúa fuerza alguna entonces la fuerza neta que actúa sobre la partícula es igual a cero y la 3ra. Ley de Movimiento se deduce de Las Fuerzas de la Naturaleza.
+
+\vsps \par \noindent Newtoniano $\doteq {\mathbf{F}}_i$ (~${\mathbf{F}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales y ${\mathbf{a}}_{\hspace{+0.045em}i}$ también es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Anexo II}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Mecánica D'Alembertiana}}\addcontentsline{toc}{subsubsection}{Mecánica D'Alembertiana}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{Opción 0 A:} Integrada por [~Las 3 Leyes de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + La Fuerza de Inercia Ordinaria (~vis insita~) ${-\, m\hspace{+0.060em}{\vec{a}}}$~] y formulada solamente para [~Los Sistemas Inerciales~]
+
+\vsps \par \noindent 1ra. Ley de Movimiento: La fuerza es una magnitud vectorial que representa interacción entre dos o más partículas.
+
+\vsps \par \noindent 2da. Ley de Movimiento: La fuerza total ${\vec{T}}_i$ que actúa sobre una partícula $i$ siempre es cero. $[ \; {\vec{T}}_i \,\doteq\, {\mathbf{F}}_i \;-\; m_i \, {\vec{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent 3ra. Ley de Movimiento: Si una partícula $i$ ejerce una fuerza ${\mathbf{F}_{j\hspace{+0.090em}i}}$ sobre otra partícula $j$ entonces la partícula $j$ ejerce una fuerza $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ igual y de sentido contrario sobre la partícula $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent D'Alembertiano $\doteq {\vec{T}}_i$ (~${\vec{T}}_i$ y ${\vec{a}}_{\hspace{+0.045em}i}$ son solamente invariantes bajo transformaciones entre sistemas inerciales~)
+
+\vsps \par \noindent \textbf{Opción 0 B:} Integrada por [~La Ecuación de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + La Fuerza de Inercia Ordinaria (~vis insita~) ${-\, m\hspace{+0.060em}{\vec{a}}}$~] y formulada solamente para [~Los Sistemas Inerciales~]
+
+\vsps \par \noindent La Ecuación de Movimiento: La fuerza total ${\vec{T}}_i$ que actúa sobre una partícula $i$ siempre es cero. $[ \; {\vec{T}}_i \,\doteq\, {\mathbf{F}}_i \;-\; m_i \, {\vec{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent La Ecuación de Movimiento es la 2da. Ley de Movimiento, la 1ra. Ley de Movimiento se deduce de La Ecuación de Movimiento y Las Fuerzas de la Naturaleza y la 3ra. Ley de Movimiento se deduce de Las Fuerzas de la Naturaleza.
+
+\vsps \par \noindent D'Alembertiano $\doteq {\vec{T}}_i$ (~${\vec{T}}_i$ y ${\vec{a}}_{\hspace{+0.045em}i}$ son solamente invariantes bajo transformaciones entre sistemas inerciales~)
+
+\vsps \par \noindent \textbf{Opción 1 A:} Integrada por [~Las 3 Leyes de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + Las Fuerzas Ficticias ${\vec{Q}}$ + La Fuerza de Inercia Ordinaria (~vis insita~) ${-\, m\hspace{+0.060em}{\vec{a}}}$~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent 1ra. Ley de Movimiento: La fuerza es una magnitud vectorial que representa interacción entre dos o más partículas.
+
+\vsps \par \noindent 2da. Ley de Movimiento: La fuerza total ${\mathbf{T}}_i$ que actúa sobre una partícula $i$ siempre es cero. $[ \; {\mathbf{T}}_i \,\doteq\, {\mathbf{F}}_i + {\vec{Q}}_i \;-\; m_i \, {\vec{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent 3ra. Ley de Movimiento: Si una partícula $i$ ejerce una fuerza ${\mathbf{F}_{j\hspace{+0.090em}i}}$ sobre otra partícula $j$ entonces la partícula $j$ ejerce una fuerza $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ igual y de sentido contrario sobre la partícula $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent D'Alembertiano $\doteq {\mathbf{T}}_i$ (~${\mathbf{T}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales pero ${\vec{Q}}_i$ y ${\vec{a}}_{\hspace{+0.045em}i}$ no son invariantes bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent \textbf{Opción 1 B:} Integrada por [~La Ecuación de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + Las Fuerzas Ficticias ${\vec{Q}}$ + La Fuerza de Inercia Ordinaria (~vis insita~) ${-\, m\hspace{+0.060em}{\vec{a}}}$~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent La Ecuación de Movimiento: La fuerza total ${\mathbf{T}}_i$ que actúa sobre una partícula $i$ siempre es cero. $[ \; {\mathbf{T}}_i \,\doteq\, {\mathbf{F}}_i + {\vec{Q}}_i \;-\; m_i \, {\vec{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent La Ecuación de Movimiento es la 2da. Ley de Movimiento, la 1ra. Ley de Movimiento se deduce de La Ecuación de Movimiento y Las Fuerzas de la Naturaleza y la 3ra. Ley de Movimiento se deduce de Las Fuerzas de la Naturaleza.
+
+\vsps \par \noindent D'Alembertiano $\doteq {\mathbf{T}}_i$ (~${\mathbf{T}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales pero ${\vec{Q}}_i$ y ${\vec{a}}_{\hspace{+0.045em}i}$ no son invariantes bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent \textbf{Opción 2 A:} Integrada por [~Las 3 Leyes de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + La Fuerza de Inercia Relacional (~vis insita relationalis~) ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ + Las Magnitudes Relacionales (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~)~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent 1ra. Ley de Movimiento: La fuerza es una magnitud vectorial que representa interacción entre dos o más partículas.
+
+\vsps \par \noindent 2da. Ley de Movimiento: La fuerza total ${\mathbf{T}}_i$ que actúa sobre una partícula $i$ siempre es cero. $[ \; {\mathbf{T}}_i \,\doteq\, {\mathbf{F}}_i \;-\; m_i \, {\mathbf{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent 3ra. Ley de Movimiento: Si una partícula $i$ ejerce una fuerza ${\mathbf{F}_{j\hspace{+0.090em}i}}$ sobre otra partícula $j$ entonces la partícula $j$ ejerce una fuerza $-{\mathbf{F}_{i\hspace{-0.030em}j}}$ igual y de sentido contrario sobre la partícula $i$. $[ \, {\mathbf{F}_{j\hspace{+0.090em}i}} = - \, {\mathbf{F}_{i\hspace{-0.030em}j}} \, ]$
+
+\vsps \par \noindent D'Alembertiano $\doteq {\mathbf{T}}_i$ (~${\mathbf{T}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales y ${\mathbf{a}}_{\hspace{+0.045em}i}$ también es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent \textbf{Opción 2 B:} Integrada por [~La Ecuación de Movimiento + Las Fuerzas de la Naturaleza ${\mathbf{F}}$ + La Fuerza de Inercia Relacional (~vis insita relationalis~) ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ + Las Magnitudes Relacionales (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~)~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent La Ecuación de Movimiento: La fuerza total ${\mathbf{T}}_i$ que actúa sobre una partícula $i$ siempre es cero. $[ \; {\mathbf{T}}_i \,\doteq\, {\mathbf{F}}_i \;-\; m_i \, {\mathbf{a}}_{\hspace{+0.045em}i} \,=\, 0 \; ]$
+
+\vsps \par \noindent La Ecuación de Movimiento es la 2da. Ley de Movimiento, la 1ra. Ley de Movimiento se deduce de La Ecuación de Movimiento y Las Fuerzas de la Naturaleza y la 3ra. Ley de Movimiento se deduce de Las Fuerzas de la Naturaleza.
+
+\vsps \par \noindent D'Alembertiano $\doteq {\mathbf{T}}_i$ (~${\mathbf{T}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales y ${\mathbf{a}}_{\hspace{+0.045em}i}$ también es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Anexo III}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Mecánica Lagrangiana}}\addcontentsline{toc}{subsubsection}{Mecánica Lagrangiana}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{Opción 1 B:} Integrada por [~Las Ecuaciones de Movimiento + Las Magnitudes Energéticas Ordinarias~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent Lagrangiano $\doteq {\mathit{L}}_{\hspace{+0.045em}i}$ (~${\mathit{L}}_{\hspace{+0.045em}i}$ expresado con las magnitudes ordinarias (~${\vec{r}_{\hspace{+0.045em}i}} \,, {\vec{v}_{\hspace{+0.045em}i}}$~) no es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent \textbf{Opción 2 B:} Integrada por [~Las Ecuaciones de Movimiento + Las Magnitudes Energéticas Relacionales~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent Lagrangiano $\doteq {\mathcal{L}}_{\hspace{+0.045em}i}$ (~${\mathcal{L}}_{\hspace{+0.045em}i}$ expresado con las magnitudes relacionales (~${\mathbf{r}_{\hspace{+0.045em}i}} \,, {\mathbf{v}_{\hspace{+0.045em}i}}$~) sí es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent En desarrollo~... \\
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Anexo IV}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Mecánica Hamiltoniana}}\addcontentsline{toc}{subsubsection}{Mecánica Hamiltoniana}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{Opción 1 B:} Integrada por [~Las Ecuaciones de Movimiento + Las Magnitudes Energéticas Ordinarias~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent Hamiltoniano $\doteq {\mathit{H}}_{\hspace{+0.045em}i}$ (~${\mathit{H}}_{\hspace{+0.045em}i}$ expresado con las magnitudes ordinarias (~${\vec{r}_{\hspace{+0.045em}i}} \,, {\vec{v}_{\hspace{+0.045em}i}}$~) no es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent \textbf{Opción 2 B:} Integrada por [~Las Ecuaciones de Movimiento + Las Magnitudes Energéticas Relacionales~] y formulada para [~Los Sistemas Inerciales y No Inerciales~]
+
+\vsps \par \noindent Hamiltoniano $\doteq {\mathcal{H}}_{\hspace{+0.045em}i}$ (~${\mathcal{H}}_{\hspace{+0.045em}i}$ expresado con las magnitudes relacionales (~${\mathbf{r}_{\hspace{+0.045em}i}} \,, {\mathbf{v}_{\hspace{+0.045em}i}}$~) sí es invariante bajo transformaciones entre sistemas inerciales y no inerciales~)
+
+\vsps \par \noindent En desarrollo~... \\
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Observaciones Generales}}\addcontentsline{toc}{subsubsection}{Observaciones Generales}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \begin{itemize}
+
+  \vspt \item La Mecánica Newtoniana, la Mecánica D'Alembertiana, la Mecánica Lagrangiana y la Mecánica Hamiltoniana son observacionalmente equivalentes entre sí.
+
+  \vspl \item La Mecánica D'Alembertiana presentada en el Anexo II es aún una formulación incompleta (~ver Apéndice II~) \hyperlink{AP02}{[~AP02~]}~.
+
+  \vspl \item Las Opciones con la letra A son formulaciones bajo el formato de 3 Leyes de Movimiento.
+
+  \vspl \item Las Opciones con la letra B son formulaciones bajo el formato de Ecuaciones de Movimiento.
+
+  \vspl \item Las Opciones con el número 0 son formulaciones expresadas solamente para los sistemas inerciales.
+
+  \vspl \item Las Opciones con el número 1 son formulaciones expresadas para los sistemas inerciales y no inerciales incluyendo términos matemáticos (~tales como: las fuerzas ficticias, la fuerza de inercia ordinaria, etc.~) que no son en general invariantes bajo transformaciones entre sistemas inerciales y no inerciales.
+
+  \vspl \item Las Opciones con el número 2 son formulaciones expresadas para los sistemas inerciales y no inerciales incluyendo magnitudes relacionales (~tales como: ${\mathbf{r}} , {\mathbf{v}} ,$ etc.~) que siempre son invariantes bajo transformaciones entre sistemas inerciales y no inerciales.
+
+  \vspl \item Las magnitudes vectoriales expresadas con flecha vector (~tales como: ${\vec{F}} , {\vec{Q}} \hspace{+0.060em}, {\vec{T}} , {\vec{r}} , {\vec{v}} , {\vec{a}} ,$ etc.~) no son invariantes bajo transformaciones entre sistemas inerciales y no inerciales.
+
+  \vspl \item Las magnitudes vectoriales expresadas en negrita (~tales como: ${\mathbf{F}} , {\mathbf{T}} , {\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}} ,$ etc.~) son invariantes bajo transformaciones entre sistemas inerciales y no inerciales.
+
+\end{itemize}
+
+\vspace{+1.20em}
+
+\hypertarget{AP}{}{\centering\subsection*{Apéndices}}\addcontentsline{toc}{subsection}{Apéndices}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Apéndice I}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Magnitudes Cinemáticas}}\addcontentsline{toc}{subsubsection}{Magnitudes Cinemáticas}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent \textbf{1. Las Magnitudes Radiales:} Las magnitudes radiales (~${r} , {\dot{r}} , {\ddot{r}}$~) son magnitudes escalares y son invariantes bajo transformaciones entre sistemas inerciales y no inerciales.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Assis ~\hyperlink{R12}{[R12]} ~(~págs. 493–498~)
+
+  \vspl \item En el libro anterior las magnitudes radiales son denominadas magnitudes relacionales.
+
+  \vspl \item Fue el físico brasileño André Koch Torres Assis quien utilizó primero el término "relacional". Sin embargo, en este trabajo, para no crear confusión con otras magnitudes relacionales (vectoriales) las denominaremos magnitudes radiales [~que, de hecho, son magnitudes radiales (relativas)~]
+
+\end{itemize}
+
+\vsps \par \noindent \textbf{2. Las Magnitudes Escalares:} Las magnitudes escalares (~${\tau} , {\dot{\tau}} , {\ddot{\tau}}$~) son magnitudes escalares y son invariantes bajo transformaciones entre sistemas inerciales y no inerciales.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Kinetic ~\hyperlink{R23}{[R23]}
+
+  \vspl \item A. Tobla ~\hyperlink{R15}{[R15]}
+
+  \vspl \item Las magnitudes escalares están relacionadas con el teorema del virial, con nuevos tipos de energía, con los lagrangianos generalizados que dependen de derivadas superiores como la aceleración (~según el formalismo de Mijaíl Ostrogradski~) etc.
+
+\end{itemize}
+
+\vsps \par \noindent \textbf{3. Las Magnitudes Relacionales:} Las magnitudes relacionales (~${\mathbf{r}} , {\mathbf{v}} , {\mathbf{a}}$~) son magnitudes vectoriales y son invariantes bajo transformaciones entre sistemas inerciales y no inerciales.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Kinetic ~\hyperlink{R24}{[R24]}
+
+  \vspl \item A. Tobla ~\hyperlink{R15}{[R15]}
+
+  \vspl \item En el trabajo anterior las magnitudes relacionales son denominadas magnitudes universales puesto que el sistema auxiliar es el sistema de referencia fijo al Universo (~considerando además a este sistema universal como un sistema inercial~)
+
+\end{itemize}
+
+\vspace{+1.20em}
+
+\hypertarget{AP02}{}{\centering\subsubsection*{Apéndice II}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Mecánica D'Alembertiana}}\addcontentsline{toc}{subsubsection}{Mecánica D'Alembertiana}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent La formulación de la Mecánica D'Alembertiana presentada en el Anexo II se considera \textit{incompleta} desde una perspectiva ontológica. Esto se debe a que las fuerzas ficticias ${\vec{Q}}$, la fuerza de inercia ordinaria ${-\, m\hspace{+0.060em}{\vec{a}}}$ y la fuerza de inercia relacional ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ son introducidas formalmente como artificios matemáticos cinemáticos y no como el resultado de una interacción física real y conocida de la naturaleza.
+
+\vsps \par \noindent Una formulación d'alembertiana completa aspira a deducir [~las fuerzas ficticias ${\vec{Q}}$ y la fuerza de inercia ordinaria ${-\, m\hspace{+0.060em}{\vec{a}}}$~] y/o [~la fuerza de inercia relacional ${-\, m\hspace{+0.060em}{\mathbf{a}}}$~] a partir de las propiedades de un campo o una fuerza real.
+
+\vsps \par \noindent En la literatura científica contemporánea, hay varias vías de desarrollo hacia este objetivo, entre ellas:
+
+\vsps \par \noindent \textbf{1. Mecánica Relacional (Assis):} Propuesta que deduce las fuerzas ficticias y la fuerza de inercia ordinaria a partir de una fuerza gravitatoria de tipo weberiana debida a la interacción de las masas gravitatorias del Universo, aunque con desviaciones respecto a la equivalencia observacional newtoniana clásica.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Assis ~\hyperlink{R12}{[R12]}
+
+\end{itemize}
+
+\vsps \par \noindent \textbf{2. Fuerza Cinética (Torassa):} Formulación donde el término ${-\, m\hspace{+0.060em}{\mathbf{a}}}$ (~la fuerza de inercia relacional~) emerge directamente como la fuerza neta de una interacción real constitutiva, devolviendo el carácter dinámico y relacional al sistema sin perder equivalencia observacional.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Tobla ~\hyperlink{R14}{[R14]}
+
+  \vspl \item A. Tobla ~\hyperlink{R15}{[R15]} ~(~ver Trabajo II y Apéndices~)
+
+  \vspl \item A. Tobla ~\hyperlink{R16}{[R16]} ~(~ver Trabajo IV y Apéndices~)
+
+  \vspl \item A. Torassa ~\hyperlink{R17}{[R17]} ~(~ver Trabajo Original 1996~)
+
+\end{itemize}
+
+\vsps \par \noindent \textbf{3. Mecanismo de Campo Escalar Gravitatorio (Torassa):} Enfoque cosmológico donde la aceleración de la masa gravitatoria interactúa con un campo escalar de fondo no nulo (~sustentado por la naturaleza estrictamente positiva de la masa gravitatoria en el Universo~). Este campo actúa de manera análoga a un campo de Higgs clásico, provocando que la aceleración aparezca en la ecuación de movimiento de forma idéntica a como la velocidad de una carga aparece en la fuerza de Lorentz.
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Torassa ~\hyperlink{R20}{[R20]}
+
+\end{itemize}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Apéndice III}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Mecánica Lagrangiana}}\addcontentsline{toc}{subsubsection}{Mecánica Lagrangiana}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent ¿~El principio de mínima acción es realmente una "maravilla empírica" o es simplemente una "maravilla matemática"~?
+
+\vsps \par \noindent \begin{itemize}
+
+  \vspt \item A. Blato ~\hyperlink{R22}{[R22]}
+
+  \vspl \item A. Torassa ~\hyperlink{R21}{[R21]}
+
+\end{itemize}
+
+\vsps \par \noindent En desarrollo~... \\
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Apéndice IV}}
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Mecánica Hamiltoniana}}\addcontentsline{toc}{subsubsection}{Mecánica Hamiltoniana}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~... \\
+
+\vspace{+1.20em}
+
+{\centering\subsubsection*{Observaciones Generales}}\addcontentsline{toc}{subsubsection}{Observaciones Generales}
+
+\vspace{+1.20em}
+
+\vspz \par \noindent En desarrollo~...
+
+\end{document}

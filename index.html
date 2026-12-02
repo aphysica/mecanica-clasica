@@ -114,6 +114,24 @@
 			color: var(--color-title);
 			font-size: var(--fs-title);
 		}
+		#myName {
+			font-size: 1.08em;
+			line-height: 1.2;
+			margin-bottom: 1.25rem;
+		}
+		#myLicense {
+			margin-top: 0;
+			margin-bottom: 1.25rem;
+		}
+		#myDate {
+			margin-top: 0;
+		}
+		#myAbstract {
+			font-size: 0.93em;
+		}
+		#myKeywords {
+			font-size: 0.93em;
+		}
 		h2 {
 			color: var(--color-h2);
 			font-size: var(--fs-h2);
@@ -136,6 +154,7 @@
 			color: var(--color-part);
 		}
 		.note {
+			font-size: 0.93em;
 			color: var(--color-note);
 			transition: color 0.3s ease;
 		}
@@ -168,6 +187,11 @@
 			font-size: 1.25em;
 			line-height: 1.1;
 			font-family: Arial, sans-serif;
+		}
+		hr {
+			margin: 1.8em 0;
+			text-align: center;
+			border-top: 1px solid var(--color-border);
 		}
 		.liver {
 			margin-bottom: 0.45em;
@@ -233,6 +257,9 @@
 			text-align: center;
 			border-top: 1px solid var(--color-border);
 		}
+		.only-movil {
+			display: none;
+		}
 		@media (max-width: 600px) {
 			body {
 				padding: 0 1rem;
@@ -240,12 +267,22 @@
 			.toolbar {
 				grid-template-columns: repeat(4, 1fr);
 				max-width: 17.5rem;
-				margin-left: auto;
-				margin-right: auto;
 			}
-			body.align-left .toolbar {
-				margin-left: 0;
-				margin-right: 0;
+			.only-pc {
+				display: none;
+			}
+			.cc-text {
+				font-size: 0;
+			}
+			.cc-text::after {
+				content: "CC";
+				font-size: 1.25rem;
+			}
+			body.sans-serif .cc-text::after {
+				font-size: 1.08rem;
+			}
+			.only-movil {
+				display: inline;
 			}
 			#btnTheme { order: 1; }
 			#btnFont { order: 2; }
@@ -276,7 +313,11 @@
 
 <h1 id="myTitle">Mecánica Clásica</h1>
 
-<p>Un análisis lógico, epistemológico y ontológico de la mecánica clásica.</p>
+<p id="myName">Alejandro A. Torassa</p>
+
+<p id="myLicense">Licencia <span class="cc-text">Creative Commons</span> Atribución 4.0</p>
+
+<p id="myDate"><a id="myOrcid" href='https://orcid.org/0000-0002-1389-247X'><small>ORCID</small></a>&nbsp; &sect; &nbsp;(&nbsp;<span id="myYear">2026</span>&nbsp;)<span class="only-pc"> · <span id="myLocal">Buenos Aires</span> ·</span><span class="only-movil">&nbsp;</span> <span id="myCountry">Argentina</span></p>
 
 <div class="toolbar">
 	<button id="btnTheme" class="btn-wide" type="button">Oscuro</button>
@@ -287,11 +328,17 @@
 	<button id="btnReset" type="button" title="Restaurar valores">↺</button>
 </div>
 
-<p class="note"><i>17/11/2026 : Lo nuevo : Fuerzas de la Naturaleza, Tercera Ley de Newton, Segunda Ley de Newton, Anexos y Apéndices, y Primera Ley de Newton.</i></p>
-<p class="note"><i>Artículo en constante revisión y evolución, sin fecha de cierre aún.</i></p>
-<p class="note"><i>Autor: Alejandro A. Torassa (&nbsp;ORCID: <a href='https://orcid.org/0000-0002-1389-247X'>0000-0002-1389-247X</a>&nbsp;)</i></p>
-<p class="note"><i>Comentarios y Sugerencias: <a href='https://aphysica.github.io/torassa/abs/200'>Contacto</a> (&nbsp;¡Gracias!&nbsp;)</i></p>
-<p class="note"><i>(&nbsp;v1.0.4 b&nbsp;) : <a href='https://doi.org/rwb5'>https://doi.org/rwb5</a> (&nbsp;<a class="note" href="https://creativecommons.org/licenses/by/4.0/">cc-by-4.0</a>&nbsp;)</i></p>
+<p id="myAbstract">Resumen: Este artículo presenta un análisis lógico, epistemológico y ontológico de la mecánica clásica. La primera parte examina las tres leyes de Newton y las fuerzas de la naturaleza (como la fuerza gravitatoria, la fuerza electrostática, etc.).</p>
+
+<p id="myKeywords" style="margin-top: -0.3em;">Palabras clave: Mecánica clásica · Filosofía de la física · Leyes del movimiento de Newton · Epistemología · Ontología · Fuerzas de la naturaleza.</p>
+
+<hr>
+
+<p class="note"><i>02/12/2026 · (&nbsp;v1.0.5&nbsp;) · Lo nuevo : Parte I, Anexos y Apéndices.</i></p>
+<p class="note"><i>Artículo en constante revisión y evolución, sin fecha de cierre todavía.</i></p>
+<p class="note"><i>Comentarios y Sugerencias: <a href='https://aphysica.github.io/torassa/abs/200'>Contacto</a> (&nbsp;¡Gracias!&nbsp;) · Doi: <a href='https://doi.org/rwb5'>https://doi.org/rwb5</a></i></p>
+
+<hr>
 
 </header>
 
@@ -655,19 +702,13 @@
 
 <p class="top" id="N111"><b>[N111]</b></p>
 
-<h3>Primera Ley de Newton</h3>
-
 <p>La primera ley de Newton (&nbsp;y sobre todo de Galileo Galilei, claro está&nbsp;) tiene una enorme importancia histórica puesto que establece, al contrario de lo que postulaba la filosofía de Aristóteles, que una partícula para continuar en su estado de movimiento rectilíneo uniforme no necesita de ningún agente externo. Por lo tanto, esta ley cambió totalmente la manera de concebir el Universo. Pero pasaron más de 300 años desde la publicación de Newton <a href="#R01">[R01]</a> y este artículo es un análisis contemporáneo. Además, la primera ley de Newton no se postuló tal como se postula en este artículo, puesto que este artículo no pretende ser una descripción histórica detallada de la mecánica clásica sino más bien un análisis teórico-filosófico de la mecánica clásica.</p>
 
 <p class="top" id="N121"><b>[N121]</b></p>
 
-<h3>Segunda Ley de Newton</h3>
-
 <p>Existe un enfoque epistemológico alternativo (&nbsp;asociado históricamente a planteos de tipo machiano <a href="#R08">[R08]</a>&nbsp;) en el que la masa inercial no se define <i>a priori</i> por la teoría, sino que se deduce empíricamente al constatar experimentalmente que el cociente entre la fuerza neta y la aceleración obtenida sobre una misma partícula resulta ser un valor constante $( \, \|{{\mathbf{F}}_i}\| \hspace{+0.060em} / \|{\vec{a}}_{\hspace{+0.045em}i}\| \,=\, k_{\hspace{+0.045em}i} \, )$, definiendo luego a esa constante experimental como la masa inercial $( \, m_i \doteq k_{\hspace{+0.045em}i} \, )$. Sin embargo, este trabajo no adopta ese camino porque la vía empírica tropieza con un obstáculo insalvable: en estados de reposo o de movimiento rectilíneo uniforme (MRU), la aceleración $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ es nula, lo que vuelve inaplicable el cociente operacional e impide definir la masa inercial en esos estados. Más grave aún, como la aceleración $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ no es una cantidad invariante bajo transformaciones entre sistemas de referencia, definir la masa inercial $( \, m_i \, )$ a partir de $( \, {\vec{a}}_{\hspace{+0.045em}i} \, )$ convertiría a una propiedad supuestamente intrínseca de la materia en una magnitud dependiente del observador, destruyendo su estatus de constante escalar característica de la partícula. Según este trabajo, definir <i>a priori</i> la masa inercial como una constante escalar e intrínseca de la partícula (tal como son definidas la carga eléctrica y la masa gravitatoria) es la única vía para evitar este caos cinemático y preservar la consistencia lógica de la dinámica.</p>
 
 <p class="top" id="N131"><b>[N131]</b></p>
-
-<h3>Tercera Ley de Newton</h3>
 
 <p>Existe una tendencia habitual en los manuales de física clásica a presentar las tres leyes de Newton como un bloque monolítico e indisoluble, sugiriendo de forma implícita que la modificación o falsedad de la tercera ley acarrearía el derrumbe instantáneo de todo el edificio dinámico. Sin embargo, un análisis axiomático riguroso demuestra que esto es epistemológicamente falso.</p>
 
@@ -689,8 +730,6 @@
 
 <p class="top" id="N141"><b>[N141]</b></p>
 
-<h3>Fuerzas de la Naturaleza</h3>
-
 <p>A modo de hoja de ruta metodológica, consideremos un universo clásico regido exclusivamente por dos interacciones fundamentales: la gravitatoria y la electrostática.</p>
 
 <p><b>Modelo ejemplar de un conjunto cerrado: Gravitación y Electrostática.</b></p>
@@ -701,7 +740,7 @@
 
 <p>donde $G$ se define <i>a priori</i> como una constante escalar positiva e intrínseca de la interacción (&nbsp;denominada históricamente <i>constante de gravitación universal</i>&nbsp;) cuyo valor numérico debe obtenerse experimentalmente $( \, G \approx 6.674 \times 10^{-11}\,\text{N}\cdot\text{m}^2/\text{kg}^2 \, )$; $m_i$ y $m_j$ representan las <b>masas gravitatorias</b> de las partículas, definidas <i>a priori</i> como parámetros escalares intrínsecos propios de cada partícula cuyo valor numérico debe obtenerse también experimentalmente; y $\vec{r}_i$, $\vec{r}_j$ son sus vectores de posición instantáneos respecto del origen del sistema de referencia $( \, \vec{r}_i \neq \vec{r}_j \, )$.</p>
 
-<p>La evidencia empírica muestra que la masa gravitatoria es siempre estrictamente positiva $( \, m \gt 0 \,)$ —dando lugar solamente a atracciones—, que es una magnitud aditiva (&nbsp;la masa gravitatoria de un sistema compuesto equivale a la suma aritmética de las masas gravitatorias individuales de sus partículas constituyentes&nbsp;) y que es universalmente proporcional a la masa inercial (&nbsp;principio de equivalencia débil, que permite igualar ambas escalas mediante una elección adecuada de $G$&nbsp;).</p>
+<p>La evidencia empírica muestra que la masa gravitatoria es siempre estrictamente positiva $( \, m > 0 \,)$ —dando lugar solamente a atracciones—, que es una magnitud aditiva (&nbsp;la masa gravitatoria de un sistema compuesto equivale a la suma aritmética de las masas gravitatorias individuales de sus partículas constituyentes&nbsp;) y que es universalmente proporcional a la masa inercial (&nbsp;principio de equivalencia débil, que permite igualar ambas escalas mediante una elección adecuada de $G$&nbsp;).</p>
 
 <p>Asimismo, al depender exclusivamente de escalares invariantes y dado que en la cinemática clásica las posiciones relativas $( \, \vec{r}_i - \vec{r}_j \, )$ son invariantes ante cualquier cambio de sistema de referencia, se deduce inmediatamente que el vector ${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij}$ conserva su invarianza plena en todo sistema de referencia.</p>
 
@@ -739,20 +778,20 @@
 
 <p class="top" id="N142"><b>[N142]</b></p>
 
-<h3>Fuerzas de la Naturaleza</h3>
-
 <p>Desde una perspectiva puramente lógica y computacional, la formulación de la mecánica clásica puede entenderse como un proceso progresivo de <b>compresión y refactorización de código</b>. Lejos de restar mérito a la arquitectura newtoniana, esta lectura pone en evidencia la brillantez de su diseño: la creación de abstracciones capaces de sintetizar una cantidad inmensa de datos empíricos en una interfaz elegante y ejecutable.</p>
 
 <p>Para comprender por qué las expresiones particulares (&nbsp;como la atracción gravitatoria o la fuerza electrostática&nbsp;) son <b>definiciones de modelo</b> y no leyes fundamentales independientes del movimiento, basta con observar la evolución de la ecuación dinámica en tres niveles de abstracción:</p>
 
-<b>1. El código fuente crudo (Ecuación totalmente descomprimida)</b>
+<p><b>1. El código fuente crudo (Ecuación totalmente descomprimida)</b></p>
+
 <p>En el nivel más elemental e intrínseco, la realidad empírica de un sistema de $n$ partículas no conoce de agrupaciones abstractas. La ecuación de movimiento real para una partícula individual $i$ se presenta de forma totalmente "descomprimida", detallando cada una de las interacciones recíprocas individuales:</p>
 
 <p>${\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{in} \, +$<br><br>${\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{in} \, + \, \dots \, +$<br><br>${\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i1} + {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{i2} + \dots + {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{in} \, = \, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$</p>
 
 <p>Este es el "código fuente plano": conceptualmente exacto y puramente empírico, pero operacionalmente intratable. Si intentáramos calcular el movimiento del universo en este nivel, necesitaríamos invocar una línea de código explícita para cada par de partículas existente.</p>
 
-<b>2. Creación de funciones y modularización (Definiciones de las Fuerzas de la Naturaleza)</b>
+<p><b>2. Creación de funciones y modularización (Definiciones de las Fuerzas de la Naturaleza)</b></p>
+
 <p>Para evitar la redundancia masiva, la física teórica refactoriza el código agrupando comportamientos idénticos en <b>módulos o funciones reutilizables</b>. Aquí es donde nacen las llamadas "fuerzas de la naturaleza". Por ejemplo, la ley de gravitación universal no constituye un axioma de la dinámica en sí mismo, sino la definición del cuerpo de una función matemática que encapsula un tipo específico de interacción a distancia:</p>
 
 <p class="math-block">$\mathrm{function} \:\: {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij}\,(m_i, m_j, {\mathbf{r}}_{ij}) \,\doteq\, -\,G \, \dfrac{m_i \, m_j}{r_{ij}^2} \, \hat{\mathbf{r}}_{ij}$</p>
@@ -761,7 +800,8 @@
 
 <p class="math-block">$\sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij} \, = \, m_i \, {\vec{a}}_{\hspace{+0.045em}i}$</p>
 
-<b>3. Optimización y abstracción máxima (La Fuerza Neta)</b>
+<p><b>3. Optimización y abstracción máxima (La Fuerza Neta)</b></p>
+
 <p>Finalmente, el marco newtoniano alcanza su nivel más alto de elegancia al encapsular todo el lado izquierdo de la ecuación en una única variable de interfaz: la <b>fuerza neta</b> $( \, \mathbf{F}_{i} \, )$.</p>
 
 <p class="math-block">$\mathbf{F}_{i} \,\doteq\, \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{G}}}}_{\hspace{+0.045em}ij} + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{E}}}}_{\hspace{+0.045em}ij} + \dots + \sum_{j \neq i} {\mathbf{F}{\scriptstyle{\mathrm{N}}}}_{\hspace{+0.045em}ij}$</p>
@@ -778,7 +818,7 @@
 
 <h2 id="AN">Anexos</h2>
 
-<h3 class="top">Anexo I</h3>
+<h3 class="top nop">Anexo I</h3>
 
 <h3>Mecánica Newtoniana</h3>
 
@@ -836,7 +876,7 @@
 
 <p>Newtoniano $\doteq {\mathbf{F}}_i$ (&nbsp;${\mathbf{F}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales y ${\mathbf{a}}_{\hspace{+0.045em}i}$ también es invariante bajo transformaciones entre sistemas inerciales y no inerciales&nbsp;)</p>
 
-<h3 class="top">Anexo II</h3>
+<h3 class="top nop">Anexo II</h3>
 
 <h3>Mecánica D'Alembertiana</h3>
 
@@ -894,7 +934,7 @@
 
 <p>D'Alembertiano $\doteq {\mathbf{T}}_i$ (&nbsp;${\mathbf{T}}_i$ es invariante bajo transformaciones entre sistemas inerciales y no inerciales y ${\mathbf{a}}_{\hspace{+0.045em}i}$ también es invariante bajo transformaciones entre sistemas inerciales y no inerciales&nbsp;)</p>
 
-<h3 class="top">Anexo III</h3>
+<h3 class="top nop">Anexo III</h3>
 
 <h3>Mecánica Lagrangiana</h3>
 
@@ -908,7 +948,7 @@
 
 <p>En desarrollo&nbsp;...<br></p>
 
-<h3 class="top">Anexo IV</h3>
+<h3 class="top nop">Anexo IV</h3>
 
 <h3>Mecánica Hamiltoniana</h3>
 
@@ -952,7 +992,7 @@
 
 <h2 id="AP">Apéndices</h2>
 
-<h3 class="top">Apéndice I</h3>
+<h3 class="top nop">Apéndice I</h3>
 
 <h3>Magnitudes Cinemáticas</h3>
 
@@ -992,7 +1032,7 @@
 
 </ul>
 
-<h3 class="top" id="AP02">Apéndice II</h3>
+<h3 class="top nop" id="AP02">Apéndice II</h3>
 
 <h3>Mecánica D'Alembertiana</h3>
 
@@ -1002,7 +1042,7 @@
 
 <p>En la literatura científica contemporánea, hay varias vías de desarrollo hacia este objetivo, entre ellas:</p>
 
-<p><b>1. Mecánica Relacional de Weber-Assis:</b> Propuesta que deduce las fuerzas ficticias y la fuerza de inercia ordinaria a partir de una fuerza gravitatoria de tipo weberiana debida a la interacción de las masas gravitatorias del Universo, aunque con desviaciones respecto a la equivalencia observacional newtoniana clásica.</p>
+<p><b>1. Mecánica Relacional (Assis):</b> Propuesta que deduce las fuerzas ficticias y la fuerza de inercia ordinaria a partir de una fuerza gravitatoria de tipo weberiana debida a la interacción de las masas gravitatorias del Universo, aunque con desviaciones respecto a la equivalencia observacional newtoniana clásica.</p>
 
 <ul>
 
@@ -1032,7 +1072,7 @@
 
 </ul>
 
-<h3 class="top">Apéndice III</h3>
+<h3 class="top nop">Apéndice III</h3>
 
 <h3>Mecánica Lagrangiana</h3>
 
@@ -1048,9 +1088,13 @@
 
 <p>En desarrollo&nbsp;...<br></p>
 
-<h3 class="top">Apéndice IV</h3>
+<h3 class="top nop">Apéndice IV</h3>
 
 <h3>Mecánica Hamiltoniana</h3>
+
+<p>En desarrollo&nbsp;...<br></p>
+
+<h3 class="top">Observaciones Generales</h3>
 
 <p>En desarrollo&nbsp;...</p>
 
