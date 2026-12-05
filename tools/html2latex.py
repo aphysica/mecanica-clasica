@@ -3,307 +3,327 @@
 # Uso en Google Colab: Ejecuta y sube tu archivo .html cuando aparezca el botón.
 # Uso en PC: Guarda tu página como "index.html" en esta carpeta y ejecuta el script.
 # Desarrolladores: Alex y Gemini ( Licencia: MIT )
-# Versión: 0.0.1 ( Usar el script con precaución )
+# Versión: 0.0.2 ( Usar el script con precaución )
 # ==============================================================================
 
 import os
 import re
 import glob
 import time
-import random
 from bs4 import BeautifulSoup, NavigableString
+
+# ==============================================================================
+# 0. CONFIGURACIÓN DEL USUARIO
+# ==============================================================================
+# Dejar en None para usar automáticamente la hora local del equipo (PC o servidor).
+# O indicar un desfase UTC manual (ej: -3 para Argentina, 1 para España)
+TIMEZONE_OFFSET = None
 
 # ==============================================================================
 # 1. DETECCIÓN AUTOMÁTICA DE ENTORNO (COLAB vs PC) Y CARGA DEL HTML
 # ==============================================================================
 try:
     from google.colab import files as colab_files
-    EN_COLAB = True
+    IN_COLAB = True
 except ImportError:
-    EN_COLAB = False
+    IN_COLAB = False
 
-def decodificar_bytes_seguro(datos_bytes):
+def safe_decode_bytes(byte_data):
     for enc in ("utf-8", "cp1252", "latin1"):
         try:
-            return datos_bytes.decode(enc)
+            return byte_data.decode(enc)
         except UnicodeDecodeError:
             continue
-    return datos_bytes.decode("utf-8", errors="replace")
+    return byte_data.decode("utf-8", errors="replace")
 
 html = ""
-if EN_COLAB:
-    for archivo_viejo in glob.glob("*.html") + glob.glob("*.tex"):
+if IN_COLAB:
+    for old_file in glob.glob("*.html") + glob.glob("*.tex"):
         try:
-            os.remove(archivo_viejo)
+            os.remove(old_file)
         except:
             pass
 
     print("Selecciona tu archivo HTML en el botón de abajo:")
-    subidos = colab_files.upload()
-    if not subidos:
+    uploaded = colab_files.upload()
+    if not uploaded:
         raise ValueError("No se subió ningún archivo.")
-    nombre_original = next(iter(subidos))
-    html = decodificar_bytes_seguro(subidos[nombre_original])
-    nombre_base, _ = os.path.splitext(os.path.basename(nombre_original))
-    if os.path.exists(nombre_original):
-        os.remove(nombre_original)
-    carpeta_salida = "."
+    original_name = next(iter(uploaded))
+    html = safe_decode_bytes(uploaded[original_name])
+    base_name, _ = os.path.splitext(os.path.basename(original_name))
+    if os.path.exists(original_name):
+        os.remove(original_name)
+    output_dir = "."
 else:
-    carpeta_script = os.path.dirname(os.path.abspath(__file__))
-    ruta = os.path.join(carpeta_script, "index.html")
-    if not os.path.exists(ruta):
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(script_dir, "index.html")
+    if not os.path.exists(path):
         raise FileNotFoundError(
             f"\n[!] No se encontró 'index.html'.\n"
-            f"Guarda tu página web con el nombre 'index.html' en esta carpeta:\n{carpeta_script}"
+            f"Guarda tu página web con el nombre 'index.html' en esta carpeta:\n{script_dir}"
         )
-    with open(ruta, "rb") as f:
-        html = decodificar_bytes_seguro(f.read())
-    nombre_base = "index"
-    carpeta_salida = carpeta_script
+    with open(path, "rb") as f:
+        html = safe_decode_bytes(f.read())
+    base_name = "index"
+    output_dir = script_dir
 
 soup = BeautifulSoup(html, 'html.parser')
 
-# Detección automática del idioma del HTML (español por defecto)
+# Detección automática del idioma del HTML (Inglés por defecto)
 html_tag = soup.find('html')
-lang_attr = html_tag.get('lang', 'es') if html_tag else 'es'
-idioma_activo = lang_attr.split('-')[0].strip().lower() or "es"
+lang_attr = html_tag.get('lang', 'en') if html_tag else 'en'
+active_language = lang_attr.split('-')[0].strip().lower() or "en"
 
 
 # ==============================================================================
 # 2. DETECTAR IDs ENLAZADOS PARA HIPERVÍNCULOS INTERNOS
 # ==============================================================================
-ids_enlazados = set()
+linked_ids = set()
 
 for a_tag in soup.find_all('a', href=True):
   href = a_tag['href'].strip()
   if href.startswith('#') and len(href) > 1:
-    ids_enlazados.add(href[1:])
+    linked_ids.add(href[1:])
 
 
 # ==============================================================================
 # 3. MOTOR DE CONVERSIÓN HTML -> LATEX LIMPIO (ESTILO EDITORIAL + FÍSICA)
 # ==============================================================================
-def escapar_latex_seguro(texto):
+def safe_escape_latex(text):
     s = chr(36)
     # Separación segura de bloques matemáticos ($...$ o $$...$$)
-    patron_simple = re.compile(r'(\x24\x24.*?\x24\x24|\x24.*?\x24|\\\[.*?\\\]|\\\(.*?\\\))', flags=re.DOTALL)
-    partes = re.split(patron_simple, texto)
-    resultado = []
+    simple_pattern = re.compile(r'(\x24\x24.*?\x24\x24|\x24.*?\x24|\\\[.*?\\\]|\\\(.*?\\\))', flags=re.DOTALL)
+    parts = re.split(simple_pattern, text)
+    result = []
     
-    for parte in partes:
-        if parte.startswith((s, r'\[', r'\(')):
-            resultado.append(parte)
+    for part in parts:
+        if part.startswith((s, r'\[', r'\(')):
+            result.append(part)
         else:
-            parte = parte.replace('\u00a0', '<<NBSP>>')
-            parte = parte.replace('\\', r'\textbackslash{}')
-            parte = parte.replace('{', r'\{')
-            parte = parte.replace('}', r'\}')
-            parte = parte.replace('&', r'\&')
-            parte = parte.replace('%', r'\%')
-            parte = parte.replace('#', r'\#')
-            parte = parte.replace('_', r'\_')
-            parte = parte.replace('^', r'\textasciicircum{}')
-            parte = parte.replace('~', r'\textasciitilde{}')
-            parte = parte.replace('\u00b7', r'\textperiodcentered{}')
-            parte = parte.replace('<<NBSP>>', '~')
-            resultado.append(parte)
+            part = part.replace('\u00a0', '<<NBSP>>')
+            part = part.replace('\\', r'\textbackslash{}')
+            part = part.replace('{', r'\{')
+            part = part.replace('}', r'\}')
+            part = part.replace('&', r'\&')
+            part = part.replace('%', r'\%')
+            part = part.replace('#', r'\#')
+            part = part.replace('_', r'\_')
+            part = part.replace('^', r'\textasciicircum{}')
+            part = part.replace('~', r'\textasciitilde{}')
+            part = part.replace('\u00b7', r'\textperiodcentered{}')
+            part = part.replace('<<NBSP>>', '~')
+            result.append(part)
             
-    return "".join(resultado)
+    return "".join(result)
 
-def escapar_url_latex(url):
+def escape_url_latex(url):
     return url.replace('#', r'\#').replace('%', r'\%')
 
 
-def convertir_tabla_latex(nodo_tabla):
-    filas = nodo_tabla.find_all('tr')
-    if not filas:
+def convert_table_latex(table_node):
+    rows = table_node.find_all('tr')
+    if not rows:
         return ""
     
-    matriz = []
+    matrix = []
     max_cols = 0
     
-    for tr in filas:
-        celdas = tr.find_all(['th', 'td'])
-        fila_txt = ["".join(html_a_latex(h) for h in c.children).strip() for c in celdas]
-        max_cols = max(max_cols, len(fila_txt))
-        matriz.append(fila_txt)
+    for tr in rows:
+        cells = tr.find_all(['th', 'td'])
+        row_txt = ["".join(html_to_latex(h) for h in c.children).strip() for c in cells]
+        max_cols = max(max_cols, len(row_txt))
+        matrix.append(row_txt)
         
     if max_cols == 0:
         return ""
         
-    alineacion = "l" * max_cols
-    lineas = [
+    alignment = "l" * max_cols
+    lines = [
         "\\begin{table}[h]",
         "\\centering",
-        f"\\begin{{tabular}}{{{alineacion}}}",
+        f"\\begin{{tabular}}{{{alignment}}}",
         "\\hline"
     ]
     
-    for idx, fila in enumerate(matriz):
-        while len(fila) < max_cols:
-            fila.append("")
-        lineas.append(" & ".join(fila) + " \\\\")
+    for idx, row in enumerate(matrix):
+        while len(row) < max_cols:
+            row.append("")
+        lines.append(" & ".join(row) + " \\\\")
         if idx == 0:
-            lineas.append("\\hline")
+            lines.append("\\hline")
             
-    lineas.extend([
+    lines.extend([
         "\\hline",
         "\\end{tabular}",
         "\\end{table}\n"
     ])
-    return "\n".join(lineas)
+    return "\n".join(lines)
 
 # Control de estado y nodos ya extraídos en la portada
-tras_encabezado = False
-nodos_portada_usados = set()
+after_header = False
+used_cover_nodes = set()
 
-def html_a_latex(nodo):
-    global tras_encabezado
+def html_to_latex(node):
+    global after_header
     
-    if isinstance(nodo, NavigableString):
-        return escapar_latex_seguro(str(nodo))
+    if isinstance(node, NavigableString):
+        return safe_escape_latex(str(node))
     
-    if id(nodo) in nodos_portada_usados:
+    if id(node) in used_cover_nodes:
         return ""
     
-    tag = nodo.name
+    tag = node.name
     if tag in ['nav', 'button', 'script', 'style', 'footer']:
         return ""
     
-    clases = nodo.get('class', [])
-    if any(c.lower() in ['toolbar', 'botones', 'controls'] for c in clases):
+    classes = node.get('class', [])
+    if any(c.lower() in ['toolbar', 'buttons', 'controls', 'only-mobile'] for c in classes):
         return ""
     
     if tag == 'hr':
-        tras_encabezado = False
-        return "\n\\medskip\\noindent\\rule{\\linewidth}{0.4pt}\\medskip\n\n"
+        after_header = False
+        return "\n\\medskip\\par\\noindent\\rule{\\linewidth}{0.4pt}\\medskip\n\n"
     
     if tag == 'pre':
-        tras_encabezado = False
-        return f"\n\\begin{{verbatim}}\n{nodo.get_text()}\n\\end{{verbatim}}\n\n"
+        after_header = False
+        return f"\n\\begin{{verbatim}}\n{node.get_text()}\n\\end{{verbatim}}\n\n"
     
     if tag == 'table':
-        tras_encabezado = False
-        return "\n" + convertir_tabla_latex(nodo) + "\n"
+        after_header = False
+        return "\n" + convert_table_latex(node) + "\n"
     
-    ancla_latex = ""
-    nodo_id = nodo.get('id')
-    if nodo_id and nodo_id in ids_enlazados:
-        ancla_latex = f"\\hypertarget{{{nodo_id}}}{{}}"
+    latex_anchor = ""
+    node_id = node.get('id')
+    if node_id and node_id in linked_ids:
+        latex_anchor = f"\\hypertarget{{{node_id}}}{{}}"
     
-    contenido = "".join(html_a_latex(hijo) for hijo in nodo.children)
+    content = "".join(html_to_latex(child) for child in node.children)
     
     if tag == "h2":
-      titulo_limpio = contenido.strip()
-      espacio_abajo = "\\vspace{+1.20em}"
+      clean_title = content.strip()
+      space_below = "\\vspace{+1.20em}"
 
       # Si es la introducción, compensamos el espacio extra que deja \end{center}
-      if nodo.get("id") == "intro":
-        espacio_arriba = "\n\\vspace{-1.20em}\n\n"
-      elif tras_encabezado:
-        espacio_arriba = ""
+      if node.get("id") == "intro":
+        space_above = "\n\\vspace{-0.90em}\n\n"
+      elif after_header:
+        space_above = ""
       else:
-        espacio_arriba = "\n\\vspace{+1.20em}\n\n"
+        space_above = "\n\\vspace{+1.20em}\n\n"
 
-      tras_encabezado = True
+      after_header = True
 
-      if "nop" in nodo.get("class", []):
-        return f"{espacio_arriba}{ancla_latex}{{\\centering\\subsection*{{{titulo_limpio}}}}}\n\n{espacio_abajo}\n\n"
+      if "nop" in node.get("class", []):
+        return f"{space_above}{latex_anchor}{{\\centering\\subsection*{{{clean_title}}}}}\n\n{space_below}\n\n"
       else:
-        return f"{espacio_arriba}{ancla_latex}{{\\centering\\subsection*{{{titulo_limpio}}}}}\\addcontentsline{{toc}}{{subsection}}{{{titulo_limpio}}}\n\n{espacio_abajo}\n\n"
+        return f"{space_above}{latex_anchor}{{\\centering\\subsection*{{{clean_title}}}}}\\addcontentsline{{toc}}{{subsection}}{{{clean_title}}}\n\n{space_below}\n\n"
 
     if tag == "h3":
-      titulo_limpio = contenido.strip()
-      espacio = "\\vspace{+1.20em}"
-      espacio_arriba = "" if tras_encabezado else f"\n{espacio}\n\n"
-      tras_encabezado = True
+      clean_title = content.strip()
+      space = "\\vspace{+1.20em}"
+      space_above = "" if after_header else f"\n{space}\n\n"
+      after_header = True
 
-      if "nop" in nodo.get("class", []):
+      if "nop" in node.get("class", []):
         # Los que tienen class="nop" (NO indexar)
-        return f"{espacio_arriba}{ancla_latex}{{\\centering\\subsubsection*{{{titulo_limpio}}}}}\n\n{espacio}\n\n"
+        return f"{space_above}{latex_anchor}{{\\centering\\subsubsection*{{{clean_title}}}}}\n\n{space}\n\n"
       else:
         # Los que NO tienen class="nop" (SÍ indexar)
-        return f"{espacio_arriba}{ancla_latex}{{\\centering\\subsubsection*{{{titulo_limpio}}}}}\\addcontentsline{{toc}}{{subsubsection}}{{{titulo_limpio}}}\n\n{espacio}\n\n"
+        return f"{space_above}{latex_anchor}{{\\centering\\subsubsection*{{{clean_title}}}}}\\addcontentsline{{toc}}{{subsubsection}}{{{clean_title}}}\n\n{space}\n\n"
 
     elif tag == "p":
-      texto_limpio = contenido.strip()
-      if not texto_limpio and not ancla_latex:
+      clean_text = content.strip()
+      if not clean_text and not latex_anchor:
         return ""
-      vsp = "\\vspz" if tras_encabezado else "\\vsps"
-      tras_encabezado = False
-      return f"{ancla_latex}{vsp} \\par \\noindent {texto_limpio}\n\n"
+      vsp = "\\vspz" if after_header else "\\vsps"
+      after_header = False
+      return f"{latex_anchor}{vsp} \\par \\noindent {clean_text}\n\n"
         
     elif tag in ['b', 'strong']:
-        return f"{ancla_latex}\\textbf{{{contenido}}}"
+        return f"{latex_anchor}\\textbf{{{content}}}"
     elif tag in ['i', 'em']:
-        return f"{ancla_latex}\\textit{{{contenido}}}"
+        return f"{latex_anchor}\\textit{{{content}}}"
     elif tag == 'u':
-        return f"{ancla_latex}\\underline{{{contenido}}}"
+        return f"{latex_anchor}\\underline{{{content}}}"
     elif tag == 'small':
-        return f"{ancla_latex}{{\\small {contenido}}}"
+        return f"{latex_anchor}{{\\small {content}}}"
     elif tag == 'sup':
-        return f"{ancla_latex}\\textsuperscript{{{contenido}}}"
+        return f"{latex_anchor}\\textsuperscript{{{content}}}"
     elif tag == 'sub':
-        return f"{ancla_latex}\\textsubscript{{{contenido}}}"
+        return f"{latex_anchor}\\textsubscript{{{content}}}"
     elif tag == 'code':
-        return f"{ancla_latex}\\texttt{{{contenido}}}"
+        return f"{latex_anchor}\\texttt{{{content}}}"
     elif tag == 'blockquote':
-        tras_encabezado = False
-        return f"\n{ancla_latex}\\begin{{quote}}\n{contenido.strip()}\n\\end{{quote}}\n\n"
+        after_header = False
+        return f"\n{latex_anchor}\\begin{{quote}}\n{content.strip()}\n\\end{{quote}}\n\n"
     elif tag == "ul":
-      vsp = "\\vspz" if tras_encabezado else "\\vsps"
-      tras_encabezado = False
-      return f"{ancla_latex}{vsp} \\par \\noindent \\begin{{itemize}}\n{contenido}\\end{{itemize}}\n\n"
+      vsp = "\\vspz" if after_header else "\\vsps"
+      after_header = False
+      return f"{latex_anchor}{vsp} \\par \\noindent \\begin{{itemize}}\n{content}\\end{{itemize}}\n\n"
     elif tag == "ol":
-      vsp = "\\vspz" if tras_encabezado else "\\vsps"
-      tras_encabezado = False
-      return f"{ancla_latex}{vsp} \\par \\noindent \\begin{{enumerate}}\n{contenido}\\end{{enumerate}}\n\n"
+      vsp = "\\vspz" if after_header else "\\vsps"
+      after_header = False
+      return f"{latex_anchor}{vsp} \\par \\noindent \\begin{{enumerate}}\n{content}\\end{{enumerate}}\n\n"
     elif tag == "li":
-      es_primero = nodo.find_previous_sibling("li") is None
-      espacio_li = "\\vspt " if es_primero else "\\vspl "
-      return f"  {espacio_li}\\item {ancla_latex}{contenido.strip()}\n"
+      is_first = node.find_previous_sibling("li") is None
+      li_space = "\\vspt " if is_first else "\\vspl "
+      return f"  {li_space}\\item {latex_anchor}{content.strip()}\n"
     elif tag == 'br':
         return " \\\\\n"
     elif tag == 'a':
-        href = nodo.get('href', '').strip()
-        texto_link = contenido.strip()
+        href = node.get('href', '').strip()
+        link_text = content.strip()
         if href.startswith('#') and len(href) > 1:
-            destino = href[1:]
-            return f"{ancla_latex}\\hyperlink{{{destino}}}{{{texto_link}}}"
+            destination = href[1:]
+            return f"{latex_anchor}\\hyperlink{{{destination}}}{{{link_text}}}"
         elif href.startswith('http://') or href.startswith('https://'):
-            url_segura = escapar_url_latex(href)
-            return f"{ancla_latex}\\href{{{url_segura}}}{{{texto_link}}}"
+            safe_url = escape_url_latex(href)
+            return f"{latex_anchor}\\href{{{safe_url}}}{{{link_text}}}"
+            # return f"{latex_anchor}\\href{{{safe_url}}}{{\\footnotesize\\texttt{{{link_text}}}}}"
         else:
-            return f"{ancla_latex}{texto_link}"
+            return f"{latex_anchor}{link_text}"
     else:
-        return f"{ancla_latex}{contenido}"
+        return f"{latex_anchor}{content}"
 
 
 # ==============================================================================
 # 4. GENERADOR DE PREÁMBULO Y PORTADA DINÁMICA
 # ==============================================================================
-def construir_preambulo(idioma, meta_datos, portada_datos):
-    mapa_babel = {
+def build_preamble(language, metadata, cover_data):
+    babel_map = {
         "es": "spanish",
         "en": "english",
         "pt": "portuguese",
         "fr": "french",
-        "de": "german"
+        "de": "german",
+        "it": "italian",
+        "nl": "dutch",
+        "ca": "catalan",
+        "gl": "galician",
+        "eu": "basque",
+        "da": "danish",
+        "sv": "swedish",
+        "no": "norsk",
+        "fi": "finnish",
+        "pl": "polish",
+        "cs": "czech",
+        "ro": "romanian",
+        "hu": "hungarian",
+        "tr": "turkish"
     }
-    babel_lang = mapa_babel.get(idioma, "spanish")
-    french_line = "\\frenchspacing" if idioma == "es" else "%\\frenchspacing"
+    babel_lang = babel_map.get(language, "english")
+    french_line = "\\frenchspacing" if language != "en" else "%\\frenchspacing"
     s = chr(36)
     
     # Metadatos para hyperref (desde <head>)
-    pdf_title = meta_datos.get("title", portada_datos.get("title", ""))
-    pdf_author = meta_datos.get("author", portada_datos.get("author", ""))
-    pdf_subject = meta_datos.get("description", "")
-    pdf_keywords = meta_datos.get("keywords", "")
+    pdf_title = metadata.get("title", cover_data.get("title", ""))
+    pdf_author = metadata.get("author", cover_data.get("author", ""))
+    pdf_subject = metadata.get("description", "")
+    pdf_keywords = metadata.get("keywords", "")
     
-    lineas = [
+    lines = [
         "\\documentclass[10pt,fleqn]{article}",
         "%\\documentclass[a4paper,10pt]{article}",
-        "",
         "%\\documentclass[letterpaper,10pt]{article}",
         "",
         "%\\usepackage[dvips]{geometry}",
@@ -322,7 +342,7 @@ def construir_preambulo(idioma, meta_datos, portada_datos):
         "\\usepackage{amsfonts}",
         "\\usepackage{amsmath}",
         "\\usepackage{amssymb}",
-        "\\usepackage{amssymb}",
+        "\\usepackage{textcase}",
         "%\\usepackage{graphicx}",
         "%\\usepackage{booktabs}",
         "%\\usepackage{siunitx}",
@@ -332,7 +352,7 @@ def construir_preambulo(idioma, meta_datos, portada_datos):
         "",
         french_line,
         "",
-        "% Date 1",
+        "% Data 1",
         "\\usepackage{hyperref}",
         "\\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,bookmarksopen=true}",
         "\\hypersetup{bookmarksnumbered=true,pdfstartview=FitH,pdfpagemode=UseOutlines}",
@@ -342,46 +362,55 @@ def construir_preambulo(idioma, meta_datos, portada_datos):
     ]
     
     if pdf_subject:
-        lineas.append(f"\\hypersetup{{pdfsubject={{{pdf_subject}}}}}")
+        lines.append(f"\\hypersetup{{pdfsubject={{{pdf_subject}}}}}")
     if pdf_keywords:
-        lineas.append(f"\\hypersetup{{pdfkeywords={{{pdf_keywords}}}}}")
+        lines.append(f"\\hypersetup{{pdfkeywords={{{pdf_keywords}}}}}")
           
-    lineas.extend(["", "% Date 2"])
+    lines.extend(["", "% Data 2"])
     
-    lineas.append(f"\\newcommand{{\\myTitleA}}{{{portada_datos['title']}}}")
+    title_a = metadata.get("title") or cover_data["title"]
+    title_b = cover_data["title"]
+    # title_b = cover_data["title"].upper()
     
-    lineas.append(f"\\newcommand{{\\myTitleB}}{{{portada_datos['title'].upper()}}}")
+    lines.append(f"\\newcommand{{\\myTitleA}}{{{title_a}}}")
+    lines.append(f"\\newcommand{{\\myTitleB}}{{\\MakeTextUppercase{{{title_b}}}}}")
+    # lines.append(f"\\newcommand{{\\myTitleB}}{{\\MakeUppercase{{{title_b}}}}}")
+    # lines.append(f"\\newcommand{{\\myTitleB}}{{{title_b}}}")
+    
+    if cover_data.get("author"):
+        lines.append(f"\\newcommand{{\\myName}}{{{cover_data['author']}}}")
+        
+    if cover_data.get("license"):
+        lines.append(f"\\newcommand{{\\myLicense}}{{{cover_data['license']}}}")
+        
+    if cover_data.get("orcid"):
+        safe_orcid = escape_url_latex(cover_data["orcid"])
+        lines.append(f"\\newcommand{{\\myOrcid}}{{{safe_orcid}}}") 
  
-    if portada_datos.get("author"):
-        lineas.append(f"\\newcommand{{\\myName}}{{{portada_datos['author']}}}")
+    if cover_data.get("year"):
+        lines.append(f"\\newcommand{{\\myYear}}{{{cover_data['year']}}}")
         
-    if portada_datos.get("license"):
-        lineas.append(f"\\newcommand{{\\myLicense}}{{{portada_datos['license']}}}")
+    if cover_data.get("city"):      
+        lines.append(f"\\newcommand{{\\myCity}}{{{cover_data['city']}}}")
         
-    if portada_datos.get("orcid"):
-        orcid_seguro = escapar_url_latex(portada_datos["orcid"])
-        lineas.append(f"\\newcommand{{\\myOrcid}}{{{orcid_seguro}}}") 
- 
-    if portada_datos.get("year"):
-        lineas.append(f"\\newcommand{{\\myYear}}{{{portada_datos['year']}}}")
+    if cover_data.get("country"):
+        lines.append(f"\\newcommand{{\\myCountry}}{{{cover_data['country']}}}")
         
-    if portada_datos.get("local"):      
-        lineas.append(f"\\newcommand{{\\myLocal}}{{{portada_datos['local']}}}")
-        
-    if portada_datos.get("country"):
-        lineas.append(f"\\newcommand{{\\myCountry}}{{{portada_datos['country']}}}")
-        
-    abstract_tex = portada_datos.get("abstract", "")
+    abstract_tex = cover_data.get("abstract", "")
     
-    lineas.append(f"\\newcommand{{\\myAbstract}}{{{abstract_tex}}}")
+    lines.append(f"\\newcommand{{\\myAbstract}}{{{abstract_tex}}}")
     
-    keywords_tex = portada_datos.get("keywords", "")
+    keywords_tex = cover_data.get("keywords", "")
     
-    lineas.append(f"\\newcommand{{\\myKeywords}}{{{keywords_tex}}}")
-        
-    lineas.extend([
+    lines.append(f"\\newcommand{{\\myKeywords}}{{{keywords_tex}}}")
+    
+    notes_tex = cover_data.get("notes", "")
+    
+    lines.extend(["", "% Data 3", f"\\newcommand{{\\myNotes}}{{", notes_tex, "}"])
+    
+    lines.extend([
         "",
-        "% Macros de espaciado vertical manual para párrafos",
+        "% Macros",
         "\\newcommand{\\vspz}{}",
         "\\newcommand{\\vsps}{\\medskip}",
         "\\newcommand{\\vspt}{}",
@@ -389,171 +418,208 @@ def construir_preambulo(idioma, meta_datos, portada_datos):
         "\\newcommand{\\vspa}{\\smallskip}",
         "\\newcommand{\\vspb}{\\medskip}",
         "\\newcommand{\\vspc}{\\bigskip}",
-        "",
-        "\\setlength{\\arraycolsep}{1.74pt}",
-        "",
         "\\newcommand{\\vet}{\\smallskip}",
         "\\newcommand{\\vek}{\\bigskip \\medskip}",
         "",
-        "%\\ccl Attribution 4.0 International License",
-        "%\\cct Attribution 4.0 International License",
+        "\\setlength{\\arraycolsep}{1.74pt}",
+        "",
+        "%\\ccl Atribución 4.0 Internacional Licencia",
+        "%\\cct Atribución 4.0 Internacional Licencia",
         f"%\\newcommand{{\\ccl}}{{{s}{{\\large{{\\textcircled{{\\raisebox{{+0.8pt}}{{{{\\scriptsize{{{{\\textsf{{cc}}}}}}}}}}}}}}}}{s}\\;}}",
         f"%\\newcommand{{\\cct}}{{{s}{{\\normalsize{{\\textcircled{{\\raisebox{{+1.00pt}}{{{{\\tiny{{{{\\texttt{{cc}}}}}}}}}}}}}}}}{s}\\;}}",
         "",
         f"\\newcommand{{\\med}}{{\\raise.5ex\\hbox{{{s}\\scriptstyle 1{s}}}\\kern-.15em/\\kern-.09em\\lower.25ex\\hbox{{{s}\\scriptstyle 2{s}}}}}",
-        f"\\newcommand{{\\met}}{{\\raise.5ex\\hbox{{{s}\\scriptstyle 1{s}}}\\kern-.15em/\\kern-.09em\\lower.25ex\\hbox{{{s}\\scriptstyle 2{s}}}}}",
+        f"\\newcommand{{\\met}}{{\\raise.5ex\\hbox{{{s}\\scriptstyle 1{s}}}\\kern-.15em/\\kern-.09em\\lower.25ex\\hbox{{{s}\\scriptstyle 3{s}}}}}",
         "",
         "\\begin{document}",
         "",
         "\\enlargethispage{+0.00em}",
         "",
-        f"\\addcontentsline{{toc}}{{section}}{{\\myTitleA}}",
+        f"\\section*{{}}\\addcontentsline{{toc}}{{section}}{{\\myTitleA}}",
+        "",
+        f"\\vspace{{-1.5em}}",
         "",
         "\\begin{center}",
         "",
         f"{{\\LARGE \\myTitleB}}"
     ])
     
-    if portada_datos.get("author"):
-        lineas.extend(["", "\\vek", "", f"{{\\large \\myName}}"])
+    if cover_data.get("author"):
+        lines.extend(["", "\\vek", "", f"{{\\large \\myName}}"])
         
-    tiene_bloque_small = any(portada_datos.get(k) for k in ["license", "orcid", "year", "local", "country"])
-    if tiene_bloque_small:
-        lineas.extend(["", "\\vek", "", "\\small"])
+    has_small_block = any(cover_data.get(k) for k in ["license", "orcid", "year", "city", "country"])
+    if has_small_block:
+        lines.extend(["", "\\vek", "", "\\small"])
         
-        if portada_datos.get("license"):
-            lineas.extend(["", "\\myLicense"])
+        if cover_data.get("license"):
+            lines.extend(["", "\\myLicense"])
             
-        linea_ubicacion = []
-        if portada_datos.get("orcid"):
-            linea_ubicacion.append(
+        location_line = []
+        if cover_data.get("orcid"):
+            location_line.append(
               f"\\href{{\\myOrcid}}{{\\scriptsize{{ORCID}}}}"
           )
-        if portada_datos.get("year") or portada_datos.get("local"):
-            if linea_ubicacion:
-                linea_ubicacion.append("\\S \\")
-            partes_fecha_lugar = []
-            if portada_datos.get("year"):
-                partes_fecha_lugar.append(f"(\\myYear)")
-            if portada_datos.get("local"):
-                partes_fecha_lugar.append(f"\\myLocal")
-            linea_ubicacion.append(" ".join(partes_fecha_lugar))
+        if cover_data.get("year") or cover_data.get("city"):
+            if location_line:
+                location_line.append("\\S \\")
+            date_place_parts = []
+            if cover_data.get("year"):
+                date_place_parts.append(f"(\\myYear)")
+            if cover_data.get("city"):
+                date_place_parts.append(f"\\myCity")
+            location_line.append(" ".join(date_place_parts))
             
-        if linea_ubicacion:
-            lineas.extend(["", "\\vet", "", " ".join(linea_ubicacion)])
+        if location_line:
+            lines.extend(["", "\\vet", "", " ".join(location_line)])
             
-        if portada_datos.get("country"):
-            lineas.extend(["", "\\vet", "", "\\myCountry"])
+        if cover_data.get("country"):
+            lines.extend(["", "\\vet", "", "\\myCountry"])
             
     if abstract_tex or keywords_tex:
-        lineas.extend(["", "\\bigskip \\bigskip", ""])
-        contenido_parbox = "\\myAbstract"
+        lines.extend(["", "\\bigskip \\bigskip", ""])
+        parbox_content = "\\myAbstract"
         if keywords_tex:
-            salto_kw = "\\vspace{+0.45em}\\\\" if abstract_tex else ""
-            contenido_parbox += f"{salto_kw}{{\\footnotesize \\myKeywords}}"
-        lineas.append(f"\\parbox{{127.00mm}}{{{contenido_parbox}}}")
+            kw_break = "\\vspace{+0.45em}\\\\" if abstract_tex else ""
+            parbox_content += f"{kw_break}{{\\footnotesize \\myKeywords}}"
+        lines.append(f"\\parbox{{127.00mm}}{{{parbox_content}}}")
+            
+    if notes_tex:
+        lines.extend([
+            "",
+            "\\bigskip",
+            "",
+            "\\parbox{127.00mm}{\\myNotes}"
+        ])
         
-    lineas.extend([
+    lines.extend([
         "",
         "\\end{center}",
         "",
         "\\normalsize",
         ""
     ])
-    return "\n".join(lineas)
+    return "\n".join(lines)
 
 
 # ==============================================================================
 # 5. EXTRACCIÓN DE METADATOS (<HEAD>), PORTADA (<BODY>) Y CONVERSIÓN
 # ==============================================================================
-meta_datos = {}
+metadata = {}
 head_tag = soup.find('head')
 if head_tag:
     title_head = head_tag.find('title')
     if title_head:
-        meta_datos["title"] = escapar_latex_seguro(title_head.get_text(" ", strip=True))
+        metadata["title"] = safe_escape_latex(title_head.get_text(" ", strip=True))
     for meta_name in ["author", "description", "keywords"]:
         m_tag = head_tag.find('meta', attrs={'name': re.compile(f'^{meta_name}$', re.IGNORECASE)})
         if m_tag and m_tag.get('content'):
-            meta_datos[meta_name] = escapar_latex_seguro(m_tag['content'].strip())
+            metadata[meta_name] = safe_escape_latex(m_tag['content'].strip())
 
 body_tag = soup.find('body') or soup
-portada_datos = {}
+cover_data = {}
 
-def extraer_y_marcar(id_html, modo_latex=False):
-    nodo = body_tag.find(id=id_html)
-    if not nodo:
+def extract_and_mark(id_html, latex_mode=False):
+    node = body_tag.find(id=id_html)
+    if not node:
         return ""
-    if modo_latex:
-        if len(nodo.find_all(recursive=False)) == 1 and nodo.find('small'):
-            inner = nodo.find('small')
-            valor = "".join(html_a_latex(h) for h in inner.children).strip()
+    if latex_mode:
+        if len(node.find_all(recursive=False)) == 1 and node.find('small'):
+            inner = node.find('small')
+            value = "".join(html_to_latex(h) for h in inner.children).strip()
         else:
-            valor = "".join(html_a_latex(h) for h in nodo.children).strip()
+            value = "".join(html_to_latex(h) for h in node.children).strip()
     else:
-        valor = escapar_latex_seguro(nodo.get_text(" ", strip=True))
+        value = safe_escape_latex(node.get_text(" ", strip=True))
         
-    nodos_portada_usados.add(id(nodo))
-    padre = nodo.parent
-    if padre and padre.name == 'p':
-        ids_hijos = {h.get('id') for h in padre.find_all(id=True)}
-        if ids_hijos.issubset({'myOrcid', 'myYear', 'myLocal', 'myLicense', 'myCountry'}):
-            nodos_portada_usados.add(id(padre))
-    return valor
+    used_cover_nodes.add(id(node))
+    parent = node.parent
+    if parent and parent.name == 'p':
+        child_ids = {h.get('id') for h in parent.find_all(id=True)}
+        if child_ids.issubset({'myOrcid', 'myYear', 'myCity', 'myLicense', 'myCountry'}):
+            used_cover_nodes.add(id(parent))
+    return value
 
-nodo_titulo = body_tag.find(id='myTitle') or body_tag.find('h1')
-if nodo_titulo:
-    portada_datos["title"] = escapar_latex_seguro(nodo_titulo.get_text(" ", strip=True))
-    nodos_portada_usados.add(id(nodo_titulo))
+title_node = body_tag.find(id='myTitle') or body_tag.find('h1')
+if title_node:
+    cover_data["title"] = safe_escape_latex(title_node.get_text(" ", strip=True))
+    used_cover_nodes.add(id(title_node))
 else:
-    portada_datos["title"] = meta_datos.get("title", "Título del Documento")
+    cover_data["title"] = metadata.get("title", "Título del Documento")
 
-portada_datos["author"] = extraer_y_marcar("myName") or meta_datos.get("author", "")
-portada_datos["license"] = extraer_y_marcar("myLicense")
-portada_datos["year"] = extraer_y_marcar("myYear")
-portada_datos["local"] = extraer_y_marcar("myLocal")
-portada_datos["country"] = extraer_y_marcar("myCountry")
+cover_data["author"] = extract_and_mark("myName") or metadata.get("author", "")
+cover_data["license"] = extract_and_mark("myLicense")
+cover_data["year"] = extract_and_mark("myYear")
+cover_data["city"] = extract_and_mark("myCity")
+cover_data["country"] = extract_and_mark("myCountry")
 
-nodo_orcid = body_tag.find(id='myOrcid')
-if nodo_orcid:
-    if nodo_orcid.name == 'a' and nodo_orcid.get('href'):
-        portada_datos["orcid"] = nodo_orcid['href'].strip()
+orcid_node = body_tag.find(id='myOrcid')
+if orcid_node:
+    if orcid_node.name == 'a' and orcid_node.get('href'):
+        cover_data["orcid"] = orcid_node['href'].strip()
     else:
-        a_interno = nodo_orcid.find('a', href=True)
-        portada_datos["orcid"] = a_interno['href'].strip() if a_interno else nodo_orcid.get_text(" ", strip=True)
-    nodos_portada_usados.add(id(nodo_orcid))
-    if nodo_orcid.parent and nodo_orcid.parent.name == 'p':
-        ids_hijos = {h.get('id') for h in nodo_orcid.parent.find_all(id=True)}
-        if ids_hijos.issubset({'myOrcid', 'myYear', 'myLocal', 'myLicense', 'myCountry'}):
-            nodos_portada_usados.add(id(nodo_orcid.parent))
+        inner_a = orcid_node.find('a', href=True)
+        cover_data["orcid"] = inner_a['href'].strip() if inner_a else orcid_node.get_text(" ", strip=True)
+    used_cover_nodes.add(id(orcid_node))
+    if orcid_node.parent and orcid_node.parent.name == 'p':
+        child_ids = {h.get('id') for h in orcid_node.parent.find_all(id=True)}
+        if child_ids.issubset({'myOrcid', 'myYear', 'myCity', 'myLicense', 'myCountry'}):
+            used_cover_nodes.add(id(orcid_node.parent))
 
-portada_datos["abstract"] = extraer_y_marcar("myAbstract", modo_latex=True)
-portada_datos["keywords"] = extraer_y_marcar("myKeywords", modo_latex=True)
+cover_data["abstract"] = extract_and_mark("myAbstract", latex_mode=True)
+cover_data["keywords"] = extract_and_mark("myKeywords", latex_mode=True)
 
-tras_encabezado = False
-cuerpo_latex = html_a_latex(body_tag)
-cuerpo_latex = re.sub(r'\n{3,}', '\n\n', cuerpo_latex).strip()
+notes_node = body_tag.find(id="myNotes")
+if notes_node:
+    note_parts = []
+    for child in notes_node.children:
+        if isinstance(child, NavigableString):
+            continue
+        converted = html_to_latex(child).strip()
+        if converted:
+            note_parts.append(converted)
+    cover_data["notes"] = "\n".join(note_parts) if note_parts else ""
 
-preambulo = construir_preambulo(idioma_activo, meta_datos, portada_datos)
-codigo_final = f"{preambulo}\n{cuerpo_latex}\n\n\\end{{document}}\n"
-
-id_azar = random.randint(100000, 999999)
-nombre_salida = f"{nombre_base}-{id_azar}.tex"
-# nombre_salida = f"{nombre_base}.tex"
-
-if carpeta_salida == ".":
-    ruta_completa_salida = nombre_salida
+    used_cover_nodes.add(id(notes_node))
+    for desc in notes_node.descendants:
+        used_cover_nodes.add(id(desc))
 else:
-    ruta_completa_salida = os.path.join(carpeta_salida, nombre_salida)
+    cover_data["notes"] = ""
 
-with open(ruta_completa_salida, "w", encoding="utf-8") as f:
-    f.write(codigo_final)
+after_header = False
+latex_body = html_to_latex(body_tag)
+latex_body = re.sub(r'\n{3,}', '\n\n', latex_body).strip()
 
-print(f"¡Conversión exitosa! [Idioma detectado: {idioma_activo} | Codificación: UTF-8]")
-print(f"Archivo guardado como: {ruta_completa_salida}")
+preamble = build_preamble(active_language, metadata, cover_data)
+final_code = f"{preamble}\n{latex_body}\n\n\\end{{document}}\n"
 
-if EN_COLAB:
+if TIMEZONE_OFFSET is None:
+    now = time.localtime()
+else:
+    now = time.gmtime(time.time() + (TIMEZONE_OFFSET * 3600))
+# Calcular los segundos transcurridos en el día (0 a 86399)
+day_seconds = now.tm_hour * 3600 + now.tm_min * 60 + now.tm_sec
+# Formatear como AAMMDD-SSSSSS (ej: '261204-046740')
+time_id = f"{time.strftime('%y%m%d', now)}-{day_seconds:06d}"
+output_name = f"{base_name}-{time_id}.tex"
+
+# import random
+# random_id = random.randint(100000, 999999)
+# output_name = f"{base_name}-{random_id}.tex"
+# output_name = f"{base_name}.tex"
+
+if output_dir == ".":
+    full_output_path = output_name
+else:
+    full_output_path = os.path.join(output_dir, output_name)
+
+with open(full_output_path, "w", encoding="utf-8") as f:
+    f.write(final_code)
+
+print(f"¡Conversión exitosa! [Idioma detectado: {active_language} | Codificación: UTF-8]")
+print(f"Archivo guardado como: {full_output_path}")
+
+if IN_COLAB:
     print("Iniciando descarga automática...")
     time.sleep(0.5)
-    colab_files.download(ruta_completa_salida)
+    colab_files.download(full_output_path)
 

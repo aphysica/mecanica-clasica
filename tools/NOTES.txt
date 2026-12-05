@@ -1,0 +1,121 @@
+================================================================================
+NOTAS DE DISEÑO Y HOJA DE RUTA — CONVERSOR HTML5 A LATEX
+================================================================================
+
+1. FILOSOFÍA DEL PROYECTO: INVERTIR EL FLUJO HABITUAL
+--------------------------------------------------------------------------------
+En un artículo científico con MathJax, las ecuaciones ya están escritas en 
+LaTeX puro dentro del HTML. El conversor no tiene que traducir matemáticas; lo 
+que está entre $...$ o $$...$$ pasa intacto, y el script solo se ocupa de la 
+estructura del documento y del texto alrededor.
+
+Por qué no ir en sentido inverso (LaTeX -> HTML):
+- LaTeX -> HTML: LaTeX tiene décadas de macros personales, paquetes complejos, 
+  redefiniciones al vuelo y maquetación a medida. Traducir cualquier archivo 
+  .tex libre a HTML limpio sin romper nada es un problema enorme y lleno de 
+  casos borde.
+- HTML + MathJax -> LaTeX (este enfoque): Se invierte la dirección. Se escribe 
+  cómodo en HTML, se ve el resultado al instante en el navegador (en PC o 
+  celular, con el tema y zoom preferidos), se usa LaTeX directo en $...$ y 
+  $$...$$ para las fórmulas, y se respeta un conjunto chico de reglas 
+  estructurales (myTitle, myName, myNotes, secciones, listas, párrafos).
+
+La propuesta diferenciadora es escribir en HTML + MathJax siguiendo reglas 
+claras y convertir hacia LaTeX (html2latex.py). Hacer un script inverso 
+(latex2html.py) diluiría el mensaje y devolvería al usuario al camino 
+tradicional. Todo el foco está puesto en que html2latex.py sea sólido, claro 
+y fiel a las reglas.
+
+
+2. SEPARACIÓN TOTAL DE ZONAS (SIN PISARSE)
+--------------------------------------------------------------------------------
+Cada zona del documento lee y escribe lo que le corresponde en su propio ámbito:
+
+- \hypersetup (pdftitle, pdfauthor, pdfsubject, pdfkeywords)
+  <-> Metadatos del <head> de HTML (<title>, <meta name="author">, 
+  <meta name="description">, <meta name="keywords">). Aquí puede ir un título 
+  corto o pensado específicamente para los metadatos del PDF.
+
+- Comandos \my... (\myTitleA, \myTitleB, \myName, \myAbstract, \myKeywords, etc.)
+  <-> Contenido visible del <body> de HTML (<h1> / #myTitle, autor visible, 
+  resumen, palabras clave, notas, etc.). Aquí puede ir un título más largo o 
+  distinto sin tocar el <head> ni el \hypersetup.
+
+
+3. ESTÁNDAR MÍNIMO DE ETIQUETAS HTML RECOMENDADAS
+--------------------------------------------------------------------------------
+El grueso de la notación matemática y física lo resuelve MathJax adentro del 
+HTML, mientras que el HTML solo necesita dar estructura, lectura y semántica 
+sin volverse una "sopa de etiquetas". Con un conjunto acotado de 15 a 20 tags 
+alcanza para escribir la gran mayoría de los artículos científicos:
+
+A) Estructura del documento y secciones:
+   - <article> o <main>: Contenedor principal del trabajo.
+   - <section>: Cada bloque o capítulo temático (sin atributos innecesarios).
+   - <h1>: Título visible principal del trabajo (\myTitleB). Uno solo por 
+     documento (id="myTitle").
+   - <h2>: Títulos principales de sección o parte (id="intro", id="part-1", 
+     etc.). Evitar ecuaciones o enlaces complejos dentro del título.
+   - <h3>: Subtítulos o apartados internos. Respetar la jerarquía h2 -> h3 sin 
+     saltar niveles (usar class="nop" si no debe figurar en los marcadores).
+
+B) Metadatos y portada (no van al cuerpo del .tex):
+   - <p id="myName">, <p id="myLicense">, <a id="myOrcid">, <span id="myYear">, 
+     <span id="myCity">, <span id="myCountry">, <p id="myAbstract">, 
+     <p id="myKeywords">: Campos fijos de portada. Mantener sus id exactos 
+     evita que se cuelen como párrafos normales.
+   - <div id="myNotes"> o notas de portada: Se procesan en el bloque \myNotes.
+
+C) Texto corrido, listas y ecuaciones:
+   - <p>: Párrafo normal. Si contiene bloques matemáticos (class="math-block"), 
+     evitar mezclar párrafos largos de texto corrido dentro del mismo bloque.
+   - <ul>, <ol>, <li>: Listas sin orden, listas ordenadas y sus ítems (usar 
+     siempre <li> como hijos directos).
+   - <blockquote>: Citas textuales o extractos destacados.
+   - <hr>: Separador horizontal explícito. Usarlo solo cuando se quiera una 
+     línea divisoria real en el .tex, nunca como relleno de espacio.
+
+D) Estilo en línea y enlaces:
+   - <b> / <strong> y <i> / <em>: Negrita y cursiva local para palabras o 
+     frases cortas (no envolver secciones enteras).
+   - <a>: Enlaces con href y texto visible (internos con #id o externos http/s).
+   - <sup> y <sub>: Superíndices y subíndices simples fuera de fórmulas.
+   - <code> y <pre>: Fragmentos de código literal o bloques preformateados.
+   - <span>: Solo para marcar tramos puntuales con una class o id con sentido.
+
+E) Elementos visuales o tabulares opcionales:
+   - <table>, <tr>, <th>, <td>: Solo para datos tabulados reales (nunca 
+     para maquetar).
+   - <figure> y <figcaption>: Para diagramas o gráficos con su leyenda.
+
+F) Lo que el conversor ignora (interfaz de lectura web):
+   - <div class="toolbar">, <button>, <script>, <style>, <nav>, <footer>: 
+     Pertenecen a la interfaz del lector web (tema oscuro, zoom, fuente, 
+     alineación) y quedan fuera del .tex.
+
+
+4. CONSIDERACIONES PRÁCTICAS SOBRE EL HTML DE ENTRADA
+--------------------------------------------------------------------------------
+En la práctica, un artículo completo suele apoyarse en apenas 11 o 12 etiquetas 
+de contenido real (p, b, a, li, i, h2, section, h3, ul, span, hr, más h1 y 
+meta/title). Conviene cuidar dos detalles al redactar:
+
+1. Clases de visualización web (ej. class="only-pc" y class="only-mobile"): 
+   En LaTeX no existe distinción entre PC y móvil. Conviene evitar texto 
+   duplicado en variantes responsivas o definir cómo debe filtrarlo el script.
+2. Etiquetas <br>: Si son saltos de línea puntuales necesarios se mapean a \\, 
+   pero conviene usarlas con moderación y no para separar párrafos.
+
+
+5. PRÓXIMOS PASOS / HOJA DE RUTA (EN DESARROLLO)
+--------------------------------------------------------------------------------
+- Separación formal de todo artículo en dos zonas: cabecera y cuerpo.
+- Script extractor de campos (field-extractor-html.py): Extraer 
+  automáticamente los datos superiores al <body> y los elementos id="my..." 
+  desde cualquier plantilla modelo (index_identificador.html_mod) que siga 
+  estas reglas, incluyendo explicaciones del desarrollador comentadas con 
+  <!-- ... --> debajo de <html>.
+- Script inyector de campos (field-injector-html.py): Volcar esos datos 
+  extraídos en un nuevo archivo index.html basado en la plantilla 
+  index_identificador.html_mod, y luego procesar el cuerpo del documento.
+================================================================================
