@@ -42,9 +42,12 @@ Una vez obtenido tu archivo `.tex`, puedes compilarlo para generar el PDF final 
 
 ---
 
+> **Aviso:** El desarrollo de las herramientas y scripts de la carpeta `tools/` ha sido trasladado a su propio repositorio independiente: **[myHTML Suite](https://github.com/aphysica/myHTML/)**. Esta carpeta se conservará temporalmente como referencia y será eliminada en la próxima actualización general del artículo.
+
+---
+
 *Usar script con precaución — borrador en evolución*
 
 *Desarrollado por Alex y Gemini*
 
 *Versión: 0.0.2*
-
