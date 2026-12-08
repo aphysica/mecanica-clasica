@@ -112,10 +112,18 @@ meta/title). Conviene cuidar dos detalles al redactar:
 - Separación formal de todo artículo en dos zonas: cabecera y cuerpo.
 - Script extractor de campos (field-extractor-html.py): Extraer 
   automáticamente los datos superiores al <body> y los elementos id="my..." 
-  desde cualquier plantilla modelo (index_identificador.html_mod) que siga 
+  desde cualquier plantilla modelo (index_model.html) que siga 
   estas reglas, incluyendo explicaciones del desarrollador comentadas con 
-  <!-- ... --> debajo de <html>.
+  <!-- ... --> debajo de </html>.
 - Script inyector de campos (field-injector-html.py): Volcar esos datos 
   extraídos en un nuevo archivo index.html basado en la plantilla 
-  index_identificador.html_mod, y luego procesar el cuerpo del documento.
+  index_model.html, y luego procesar el cuerpo del documento.
 ================================================================================
+
+
+> **Aviso:** El desarrollo de las herramientas y scripts de la carpeta `tools/` 
+ha sido trasladado a su propio repositorio independiente: 
+**[myHTML Suite](https://github.com/aphysica/myHTML/)**. Esta carpeta se 
+conservará temporalmente como referencia y será eliminada en la próxima 
+actualización general del artículo.
+
